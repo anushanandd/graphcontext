@@ -349,8 +349,21 @@ class ContextStore:
         }
 
     def record_access(self, page_id: str, *, refault: bool = False) -> None:
+        self.record_accesses((page_id,), refault_page_ids=(page_id,) if refault else ())
+
+    def record_accesses(
+        self,
+        page_ids: Iterable[str],
+        *,
+        refault_page_ids: Iterable[str] = (),
+    ) -> None:
+        ids = list(dict.fromkeys(page_ids))
+        if not ids:
+            return
+        refaults = set(refault_page_ids)
+        accessed_at = time.time()
         with self._lock, self._conn:
-            self._conn.execute(
+            self._conn.executemany(
                 """
                 UPDATE page_access
                 SET access_count = access_count + 1,
@@ -358,7 +371,7 @@ class ContextStore:
                     last_access = ?
                 WHERE page_id = ?
                 """,
-                (int(refault), time.time(), page_id),
+                ((int(page_id in refaults), accessed_at, page_id) for page_id in ids),
             )
 
     def record_evictions(self, page_ids: Iterable[str]) -> None:

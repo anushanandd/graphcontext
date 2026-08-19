@@ -63,6 +63,7 @@ class ContextSnapshot:
     branch_id: str
     _runtime: GraphContext
     _hot_texts: Mapping[str, str]
+    _pages: tuple[ContextPage, ...]
 
     def fork(self) -> GraphContext:
         return self._runtime._fork(self)
@@ -101,7 +102,10 @@ class GraphContext:
         self.branch_id = self.store.create_branch()
         self.stream_id = uuid4().hex
         self._owns_store = True
+        self._pages: list[ContextPage] = []
+        self._page_ids: set[str] = set()
         self._hot_texts: dict[str, str] = {}
+        self._hot_token_counts: dict[str, int] = {}
         self._last_plan: WorkingSetPlan | None = None
         self._last_generation: GenerationStats | None = None
         self.metrics.emit(
@@ -132,7 +136,14 @@ class GraphContext:
         child.branch_id = parent.store.fork_snapshot(snapshot.id)
         child.stream_id = parent.stream_id
         child._owns_store = False
+        child._pages = list(snapshot._pages)
+        child._page_ids = {page.id for page in snapshot._pages}
         child._hot_texts = dict(snapshot._hot_texts)
+        child._hot_token_counts = {
+            page.id: page.token_count
+            for page in snapshot._pages
+            if page.id in snapshot._hot_texts
+        }
         child._last_plan = None
         child._last_generation = None
         return child
@@ -150,17 +161,13 @@ class GraphContext:
         return chunks
 
     def _trim_hot(self) -> tuple[str, ...]:
-        pages = {page.id: page for page in self.store.branch_pages(self.branch_id)}
-        resident = sum(
-            pages[page_id].token_count for page_id in self._hot_texts if page_id in pages
-        )
+        resident = sum(self._hot_token_counts.values())
         evicted: list[str] = []
         while resident > self.working_set_tokens and self._hot_texts:
             page_id = next(iter(self._hot_texts))
             self._hot_texts.pop(page_id)
+            resident -= self._hot_token_counts.pop(page_id)
             evicted.append(page_id)
-            if page_id in pages:
-                resident -= pages[page_id].token_count
         return tuple(evicted)
 
     def _record_evictions(self, page_ids: Sequence[str], *, reason: str) -> None:
@@ -190,13 +197,12 @@ class GraphContext:
             page_kind = PageKind.from_role(str(value.get("role", kind or "document")))
         if not text:
             raise ValueError("cannot append empty context")
-        branch_ids = {page.id for page in self.store.branch_pages(self.branch_id)}
-        missing_dependencies = set(dependencies) - branch_ids
+        missing_dependencies = set(dependencies) - self._page_ids
         if missing_dependencies:
             raise KeyError(
                 f"dependencies are not mapped by this branch: {sorted(missing_dependencies)}"
             )
-        ordinal = self.store.branch_length(self.branch_id)
+        ordinal = len(self._pages)
         writes = [
             (
                 ContextPage.create(
@@ -214,7 +220,10 @@ class GraphContext:
             for offset, (span, chunk) in enumerate(self._split_text(text))
         ]
         self.store.append_pages(self.branch_id, writes)
+        self._pages.extend(page for page, _ in writes)
+        self._page_ids.update(page.id for page, _ in writes)
         self._hot_texts.update({page.id: chunk for page, chunk in writes})
+        self._hot_token_counts.update({page.id: page.token_count for page, _ in writes})
         evicted = self._trim_hot()
         self._record_evictions(evicted, reason="append-capacity")
         self.metrics.emit(
@@ -235,7 +244,13 @@ class GraphContext:
             snapshot_id=snapshot_id,
             latency_seconds=time.perf_counter() - started,
         )
-        return ContextSnapshot(snapshot_id, self.branch_id, self, dict(self._hot_texts))
+        return ContextSnapshot(
+            snapshot_id,
+            self.branch_id,
+            self,
+            dict(self._hot_texts),
+            tuple(self._pages),
+        )
 
     def _fork(self, snapshot: ContextSnapshot) -> GraphContext:
         started = time.perf_counter()
@@ -256,19 +271,18 @@ class GraphContext:
         mandatory_page_ids: Sequence[str] = (),
         token_budget: int | None = None,
     ) -> WorkingSetPlan:
-        pages = self.store.branch_pages(self.branch_id)
-        branch_ids = {page.id for page in pages}
+        pages = self._pages
         retrieval_scores = {
             page_id: score
             for page_id, score in self.store.search_pages(query).items()
-            if page_id in branch_ids
+            if page_id in self._page_ids
         }
         plan = self.policy.plan(
             pages=pages,
             query=query,
             token_budget=self.working_set_tokens if token_budget is None else token_budget,
             mandatory_page_ids=frozenset(mandatory_page_ids),
-            access=self.store.access_for(branch_ids),
+            access=self.store.access_for(self._page_ids),
             retrieval_scores=retrieval_scores,
             load_text=self.store.read_text,
         )
@@ -278,7 +292,7 @@ class GraphContext:
     def search(self, query: str, *, limit: int = 10) -> tuple[PageSearchHit, ...]:
         if limit <= 0:
             return ()
-        by_id = {page.id: page for page in self.store.branch_pages(self.branch_id)}
+        by_id = {page.id: page for page in self._pages}
         hits: list[PageSearchHit] = []
         for page_id, score in self.store.search_pages(query, limit=max(limit * 4, limit)).items():
             page = by_id.get(page_id)
@@ -297,6 +311,8 @@ class GraphContext:
         *,
         token_budget: int | None = None,
         attempt: int = 0,
+        loaded_texts: dict[str, str] | None = None,
+        faulted_page_ids: dict[str, None] | None = None,
     ) -> _PreparedGeneration:
         plan = self.plan(
             query,
@@ -304,15 +320,19 @@ class GraphContext:
             token_budget=self.working_set_tokens if token_budget is None else token_budget,
         )
         mandatory_ids = set(mandatory_page_ids)
-        faulted: list[str] = []
+        loaded_texts = {} if loaded_texts is None else loaded_texts
+        faulted_page_ids = {} if faulted_page_ids is None else faulted_page_ids
         next_hot: dict[str, str] = {}
         messages: list[PromptMessage] = []
         for page in plan.selected:
             text = self._hot_texts.get(page.id)
             if text is None:
-                text = self.store.read_text(page)
-                if page.id not in mandatory_ids:
-                    faulted.append(page.id)
+                text = loaded_texts.get(page.id)
+                if text is None:
+                    text = self.store.read_text(page)
+                    loaded_texts[page.id] = text
+                    if page.id not in mandatory_ids:
+                        faulted_page_ids[page.id] = None
             next_hot[page.id] = text
             messages.append(PromptMessage(page.kind.value, text, (page.id,)))
         formatted_tokens = self.engine.count_prompt_tokens(messages)
@@ -325,13 +345,18 @@ class GraphContext:
                 mandatory_page_ids,
                 token_budget=next_budget,
                 attempt=attempt + 1,
+                loaded_texts=loaded_texts,
+                faulted_page_ids=faulted_page_ids,
             )
 
         evicted = tuple(page_id for page_id in self._hot_texts if page_id not in next_hot)
         self._hot_texts = next_hot
+        self._hot_token_counts = {page.id: page.token_count for page in plan.selected}
         self._record_evictions(evicted, reason="working-set-replacement")
-        for page in plan.selected:
-            self.store.record_access(page.id, refault=page.id in faulted)
+        self.store.record_accesses(
+            (page.id for page in plan.selected),
+            refault_page_ids=faulted_page_ids,
+        )
         self.metrics.emit(
             "working_set_planned",
             branch_id=self.branch_id,
@@ -351,7 +376,7 @@ class GraphContext:
                 for page in plan.selected
             ],
         )
-        return _PreparedGeneration(plan, tuple(messages), tuple(faulted))
+        return _PreparedGeneration(plan, tuple(messages), tuple(faulted_page_ids))
 
     def generate(
         self,
@@ -362,8 +387,7 @@ class GraphContext:
     ) -> str:
         if max_tokens <= 0:
             raise ValueError("max_tokens must be positive")
-        branch_page_ids = {page.id for page in self.store.branch_pages(self.branch_id)}
-        unknown_pins = set(pinned_page_ids) - branch_page_ids
+        unknown_pins = set(pinned_page_ids) - self._page_ids
         if unknown_pins:
             raise KeyError(f"cannot pin pages outside branch: {sorted(unknown_pins)}")
         generation_started = time.perf_counter()
@@ -437,7 +461,7 @@ class GraphContext:
             }
 
     def inspect(self) -> RuntimeInspection:
-        pages = self.store.branch_pages(self.branch_id)
+        pages = self._pages
         by_id = {page.id: page for page in pages}
         resident_ids = [page_id for page_id in self._hot_texts if page_id in by_id]
         io = self.store.io_counters()

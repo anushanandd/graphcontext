@@ -229,7 +229,10 @@ class GraphExpansionPolicy:
         inverted: dict[str, list[ContextPage]] = {}
         for page in pages:
             for term in page.lexical_terms:
-                inverted.setdefault(term, []).append(page)
+                members = inverted.setdefault(term, [])
+                # Retain one overflow sentinel; high-frequency terms are never traversed.
+                if len(members) <= self.max_term_document_frequency:
+                    members.append(page)
         seed_scores = {
             page.id: retrieval_scores.get(page.id, 0.0)
             + len(query_terms.intersection(page.lexical_terms)) / max(1, len(query_terms))
@@ -386,7 +389,10 @@ class GraphWorkingSetPolicy:
         for page in pages:
             for term in page.lexical_terms:
                 if self._usable_term(term):
-                    inverted.setdefault(term, []).append(page)
+                    members = inverted.setdefault(term, [])
+                    # Retain one overflow sentinel; high-frequency terms are never traversed.
+                    if len(members) <= self.max_term_document_frequency:
+                        members.append(page)
 
         maximum_retrieval_score = max(
             (
@@ -465,8 +471,7 @@ class GraphWorkingSetPolicy:
                 members = inverted.get(term, ())
                 document_frequency = len(members)
                 if (
-                    not self._usable_term(term)
-                    or document_frequency < 2
+                    document_frequency < 2
                     or document_frequency > self.max_term_document_frequency
                 ):
                     continue
