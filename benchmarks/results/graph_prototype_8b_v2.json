@@ -1,0 +1,3571 @@
+{
+  "benchmark_design": {
+    "compatibility": "RULER variable-tracking semantics and scoring",
+    "hop_counts": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "official_benchmark_claim": false,
+    "primary_claim": "graph-guided connected working sets improve variable-chain quality and active-token efficiency over retrieval-only under one prompt budget",
+    "samples_per_hop": 3
+  },
+  "config": {
+    "max_output_tokens": 64,
+    "page_tokens": 64,
+    "policy_order_seed": 71,
+    "retrieval_k": 10,
+    "warmup_engine": true,
+    "working_set_tokens": 512
+  },
+  "duration_seconds": 161.73733116703806,
+  "example_count": 12,
+  "ingestion": [
+    {
+      "example_id": "ruler-variable-h1-0000",
+      "logical_tokens": 2260,
+      "retrieval_evidence_fraction_at_k": 0.5,
+      "retrieval_recall_all_at_k": false,
+      "retrieved_session_ids": [
+        "session-0009"
+      ],
+      "retrieved_turn_ids": [
+        "session-0009:0"
+      ],
+      "sessions": 64
+    },
+    {
+      "example_id": "ruler-variable-h1-0001",
+      "logical_tokens": 2257,
+      "retrieval_evidence_fraction_at_k": 0.5,
+      "retrieval_recall_all_at_k": false,
+      "retrieved_session_ids": [
+        "session-0002"
+      ],
+      "retrieved_turn_ids": [
+        "session-0002:0"
+      ],
+      "sessions": 64
+    },
+    {
+      "example_id": "ruler-variable-h1-0002",
+      "logical_tokens": 2254,
+      "retrieval_evidence_fraction_at_k": 0.5,
+      "retrieval_recall_all_at_k": false,
+      "retrieved_session_ids": [
+        "session-0005"
+      ],
+      "retrieved_turn_ids": [
+        "session-0005:0"
+      ],
+      "sessions": 64
+    },
+    {
+      "example_id": "ruler-variable-h2-0000",
+      "logical_tokens": 2243,
+      "retrieval_evidence_fraction_at_k": 0.3333333333333333,
+      "retrieval_recall_all_at_k": false,
+      "retrieved_session_ids": [
+        "session-0007"
+      ],
+      "retrieved_turn_ids": [
+        "session-0007:0"
+      ],
+      "sessions": 64
+    },
+    {
+      "example_id": "ruler-variable-h2-0001",
+      "logical_tokens": 2240,
+      "retrieval_evidence_fraction_at_k": 0.3333333333333333,
+      "retrieval_recall_all_at_k": false,
+      "retrieved_session_ids": [
+        "session-0018"
+      ],
+      "retrieved_turn_ids": [
+        "session-0018:0"
+      ],
+      "sessions": 64
+    },
+    {
+      "example_id": "ruler-variable-h2-0002",
+      "logical_tokens": 2243,
+      "retrieval_evidence_fraction_at_k": 0.3333333333333333,
+      "retrieval_recall_all_at_k": false,
+      "retrieved_session_ids": [
+        "session-0003"
+      ],
+      "retrieved_turn_ids": [
+        "session-0003:0"
+      ],
+      "sessions": 64
+    },
+    {
+      "example_id": "ruler-variable-h4-0000",
+      "logical_tokens": 2212,
+      "retrieval_evidence_fraction_at_k": 0.2,
+      "retrieval_recall_all_at_k": false,
+      "retrieved_session_ids": [
+        "session-0002"
+      ],
+      "retrieved_turn_ids": [
+        "session-0002:0"
+      ],
+      "sessions": 64
+    },
+    {
+      "example_id": "ruler-variable-h4-0001",
+      "logical_tokens": 2210,
+      "retrieval_evidence_fraction_at_k": 0.2,
+      "retrieval_recall_all_at_k": false,
+      "retrieved_session_ids": [
+        "session-0007"
+      ],
+      "retrieved_turn_ids": [
+        "session-0007:0"
+      ],
+      "sessions": 64
+    },
+    {
+      "example_id": "ruler-variable-h4-0002",
+      "logical_tokens": 2211,
+      "retrieval_evidence_fraction_at_k": 0.2,
+      "retrieval_recall_all_at_k": false,
+      "retrieved_session_ids": [
+        "session-0001"
+      ],
+      "retrieved_turn_ids": [
+        "session-0001:0"
+      ],
+      "sessions": 64
+    },
+    {
+      "example_id": "ruler-variable-h6-0000",
+      "logical_tokens": 2185,
+      "retrieval_evidence_fraction_at_k": 0.14285714285714285,
+      "retrieval_recall_all_at_k": false,
+      "retrieved_session_ids": [
+        "session-0007"
+      ],
+      "retrieved_turn_ids": [
+        "session-0007:0"
+      ],
+      "sessions": 64
+    },
+    {
+      "example_id": "ruler-variable-h6-0001",
+      "logical_tokens": 2188,
+      "retrieval_evidence_fraction_at_k": 0.14285714285714285,
+      "retrieval_recall_all_at_k": false,
+      "retrieved_session_ids": [
+        "session-0000"
+      ],
+      "retrieved_turn_ids": [
+        "session-0000:0"
+      ],
+      "sessions": 64
+    },
+    {
+      "example_id": "ruler-variable-h6-0002",
+      "logical_tokens": 2183,
+      "retrieval_evidence_fraction_at_k": 0.14285714285714285,
+      "retrieval_recall_all_at_k": false,
+      "retrieved_session_ids": [
+        "session-0000"
+      ],
+      "retrieved_turn_ids": [
+        "session-0000:0"
+      ],
+      "sessions": 64
+    }
+  ],
+  "model": "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+  "policies": {
+    "graph-working-set-v2": {
+      "evidence_recall_all": 1.0,
+      "evidence_turn_recall_all": 1.0,
+      "examples": [
+        {
+          "active_prompt_tokens": 145,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0009",
+            "session-0023"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0009:0",
+            "session-0023:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h1-0000",
+          "latency_seconds": 2.774134125036653,
+          "logical_tokens": 2280,
+          "page_faults": 3,
+          "peak_memory_bytes": 4812194592,
+          "prediction": "[document]\n[Session session-0023; date: 2025-01-24]\nDOCUMENT: VAR EWWKH = VAR JXWVT\nVAR JXWVT = 59800\nVAR EWWKH = 59800",
+          "prefill_tokens": 145,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 59800 through the assignment chains. Return only the variable names.",
+          "references": [
+            "JXWVT",
+            "EWWKH"
+          ],
+          "resident_page_tokens": 102,
+          "selected_session_ids": [
+            "session-0009",
+            "session-0023"
+          ],
+          "selected_turn_ids": [
+            "session-0009:0",
+            "session-0023:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h1",
+          "time_to_first_token_seconds": 0.8909323330735788
+        },
+        {
+          "active_prompt_tokens": 141,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0002",
+            "session-0011"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0002:0",
+            "session-0011:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h1-0001",
+          "latency_seconds": 2.5161385830142535,
+          "logical_tokens": 2277,
+          "page_faults": 3,
+          "peak_memory_bytes": 4805165840,
+          "prediction": "[document]\n[Session session-0011; date: 2025-01-12]\nDOCUMENT: VAR HLPUH = VAR NIILL\nVAR NIILL = 55848\nVAR HLPUH = 55848",
+          "prefill_tokens": 141,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 55848 through the assignment chains. Return only the variable names.",
+          "references": [
+            "NIILL",
+            "HLPUH"
+          ],
+          "resident_page_tokens": 98,
+          "selected_session_ids": [
+            "session-0002",
+            "session-0011"
+          ],
+          "selected_turn_ids": [
+            "session-0002:0",
+            "session-0011:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h1",
+          "time_to_first_token_seconds": 0.8762419580016285
+        },
+        {
+          "active_prompt_tokens": 143,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0005",
+            "session-0007"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0005:0",
+            "session-0007:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h1-0002",
+          "latency_seconds": 3.1849958329694346,
+          "logical_tokens": 2274,
+          "page_faults": 3,
+          "peak_memory_bytes": 4809147160,
+          "prediction": "[document]\n[Session session-0005; date: 2025-01-06]\nVAR BMCEJ = 80863\n\n[document]\n[Session session-0007; date: 2025-01-08]\nVAR BOPBV = VAR BMCEJ\n\nThe variable assigned the value",
+          "prefill_tokens": 143,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 80863 through the assignment chains. Return only the variable names.",
+          "references": [
+            "BMCEJ",
+            "BOPBV"
+          ],
+          "resident_page_tokens": 100,
+          "selected_session_ids": [
+            "session-0005",
+            "session-0007"
+          ],
+          "selected_turn_ids": [
+            "session-0005:0",
+            "session-0007:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h1",
+          "time_to_first_token_seconds": 0.9920632080174983
+        },
+        {
+          "active_prompt_tokens": 175,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0007",
+            "session-0011",
+            "session-0030"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0007:0",
+            "session-0011:0",
+            "session-0030:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h2-0000",
+          "latency_seconds": 1.5159284170367755,
+          "logical_tokens": 2263,
+          "page_faults": 4,
+          "peak_memory_bytes": 4854154100,
+          "prediction": "OJSCP\nMQQGO\nDAINY",
+          "prefill_tokens": 175,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 13330 through the assignment chains. Return only the variable names.",
+          "references": [
+            "OJSCP",
+            "MQQGO",
+            "DAINY"
+          ],
+          "resident_page_tokens": 128,
+          "selected_session_ids": [
+            "session-0007",
+            "session-0011",
+            "session-0030"
+          ],
+          "selected_turn_ids": [
+            "session-0007:0",
+            "session-0011:0",
+            "session-0030:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h2",
+          "time_to_first_token_seconds": 1.169339707994368
+        },
+        {
+          "active_prompt_tokens": 175,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0018",
+            "session-0022",
+            "session-0045"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0018:0",
+            "session-0022:0",
+            "session-0045:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h2-0001",
+          "latency_seconds": 1.729383957979735,
+          "logical_tokens": 2260,
+          "page_faults": 4,
+          "peak_memory_bytes": 4854154100,
+          "prediction": "VAR EHAGZ\nVAR ZIIWB\nVAR YHQFT",
+          "prefill_tokens": 175,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 66340 through the assignment chains. Return only the variable names.",
+          "references": [
+            "EHAGZ",
+            "ZIIWB",
+            "YHQFT"
+          ],
+          "resident_page_tokens": 128,
+          "selected_session_ids": [
+            "session-0018",
+            "session-0022",
+            "session-0045"
+          ],
+          "selected_turn_ids": [
+            "session-0018:0",
+            "session-0022:0",
+            "session-0045:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h2",
+          "time_to_first_token_seconds": 1.1045695419888943
+        },
+        {
+          "active_prompt_tokens": 175,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0003",
+            "session-0012",
+            "session-0019"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0003:0",
+            "session-0012:0",
+            "session-0019:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h2-0002",
+          "latency_seconds": 1.768324374977965,
+          "logical_tokens": 2263,
+          "page_faults": 4,
+          "peak_memory_bytes": 4854154100,
+          "prediction": "VAR NDZNM\nVAR BVXCL\nVAR NFKYP",
+          "prefill_tokens": 175,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 22156 through the assignment chains. Return only the variable names.",
+          "references": [
+            "NDZNM",
+            "BVXCL",
+            "NFKYP"
+          ],
+          "resident_page_tokens": 128,
+          "selected_session_ids": [
+            "session-0003",
+            "session-0012",
+            "session-0019"
+          ],
+          "selected_turn_ids": [
+            "session-0003:0",
+            "session-0012:0",
+            "session-0019:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h2",
+          "time_to_first_token_seconds": 1.224078917002771
+        },
+        {
+          "active_prompt_tokens": 241,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0002",
+            "session-0027",
+            "session-0029",
+            "session-0032",
+            "session-0037"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0002:0",
+            "session-0027:0",
+            "session-0029:0",
+            "session-0032:0",
+            "session-0037:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h4-0000",
+          "latency_seconds": 2.725036541989539,
+          "logical_tokens": 2232,
+          "page_faults": 6,
+          "peak_memory_bytes": 4901356632,
+          "prediction": "VAR VPVVW \nVAR LDWKC \nVAR YIIPX \nVAR VLTVP \nVAR INAMR",
+          "prefill_tokens": 241,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 85039 through the assignment chains. Return only the variable names.",
+          "references": [
+            "VPVVW",
+            "LDWKC",
+            "YIIPX",
+            "VLTVP",
+            "INAMR"
+          ],
+          "resident_page_tokens": 186,
+          "selected_session_ids": [
+            "session-0002",
+            "session-0027",
+            "session-0029",
+            "session-0032",
+            "session-0037"
+          ],
+          "selected_turn_ids": [
+            "session-0002:0",
+            "session-0027:0",
+            "session-0029:0",
+            "session-0032:0",
+            "session-0037:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h4",
+          "time_to_first_token_seconds": 1.56138558301609
+        },
+        {
+          "active_prompt_tokens": 239,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0007",
+            "session-0018",
+            "session-0023",
+            "session-0029",
+            "session-0033"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0007:0",
+            "session-0018:0",
+            "session-0023:0",
+            "session-0029:0",
+            "session-0033:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h4-0001",
+          "latency_seconds": 2.5421312500257045,
+          "logical_tokens": 2230,
+          "page_faults": 6,
+          "peak_memory_bytes": 4898931792,
+          "prediction": "VAR VGHMU \nVAR WWAZA \nVAR JKOJA \nVAR QFYRR \nVAR OAIRX",
+          "prefill_tokens": 239,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 51642 through the assignment chains. Return only the variable names.",
+          "references": [
+            "VGHMU",
+            "WWAZA",
+            "JKOJA",
+            "QFYRR",
+            "OAIRX"
+          ],
+          "resident_page_tokens": 184,
+          "selected_session_ids": [
+            "session-0007",
+            "session-0018",
+            "session-0023",
+            "session-0029",
+            "session-0033"
+          ],
+          "selected_turn_ids": [
+            "session-0007:0",
+            "session-0018:0",
+            "session-0023:0",
+            "session-0029:0",
+            "session-0033:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h4",
+          "time_to_first_token_seconds": 1.5531486250110902
+        },
+        {
+          "active_prompt_tokens": 242,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0001",
+            "session-0004",
+            "session-0008",
+            "session-0023",
+            "session-0026"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0001:0",
+            "session-0004:0",
+            "session-0008:0",
+            "session-0023:0",
+            "session-0026:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h4-0002",
+          "latency_seconds": 2.178862707980443,
+          "logical_tokens": 2231,
+          "page_faults": 6,
+          "peak_memory_bytes": 4904305756,
+          "prediction": "MQZTR \nJZGLO \nGEQXY \nHBNOZ \nKUPXG",
+          "prefill_tokens": 242,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 10888 through the assignment chains. Return only the variable names.",
+          "references": [
+            "MQZTR",
+            "JZGLO",
+            "GEQXY",
+            "HBNOZ",
+            "KUPXG"
+          ],
+          "resident_page_tokens": 187,
+          "selected_session_ids": [
+            "session-0001",
+            "session-0004",
+            "session-0008",
+            "session-0023",
+            "session-0026"
+          ],
+          "selected_turn_ids": [
+            "session-0001:0",
+            "session-0004:0",
+            "session-0008:0",
+            "session-0023:0",
+            "session-0026:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h4",
+          "time_to_first_token_seconds": 1.476281791983638
+        },
+        {
+          "active_prompt_tokens": 305,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0007",
+            "session-0009",
+            "session-0012",
+            "session-0015",
+            "session-0018",
+            "session-0020",
+            "session-0030"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0007:0",
+            "session-0009:0",
+            "session-0012:0",
+            "session-0015:0",
+            "session-0018:0",
+            "session-0020:0",
+            "session-0030:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h6-0000",
+          "latency_seconds": 2.8729446249781176,
+          "logical_tokens": 2205,
+          "page_faults": 8,
+          "peak_memory_bytes": 4991468888,
+          "prediction": "UVQAI \nAPFZG \nQMFKK \nDCRYI \nRPGHG \nCCGWR \nOTWRC",
+          "prefill_tokens": 305,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 23086 through the assignment chains. Return only the variable names.",
+          "references": [
+            "UVQAI",
+            "APFZG",
+            "QMFKK",
+            "DCRYI",
+            "RPGHG",
+            "CCGWR",
+            "OTWRC"
+          ],
+          "resident_page_tokens": 242,
+          "selected_session_ids": [
+            "session-0007",
+            "session-0009",
+            "session-0012",
+            "session-0015",
+            "session-0018",
+            "session-0020",
+            "session-0030"
+          ],
+          "selected_turn_ids": [
+            "session-0007:0",
+            "session-0009:0",
+            "session-0012:0",
+            "session-0015:0",
+            "session-0018:0",
+            "session-0020:0",
+            "session-0030:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h6",
+          "time_to_first_token_seconds": 1.867942959011998
+        },
+        {
+          "active_prompt_tokens": 305,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0000",
+            "session-0002",
+            "session-0003",
+            "session-0007",
+            "session-0016",
+            "session-0022",
+            "session-0027"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0000:0",
+            "session-0002:0",
+            "session-0003:0",
+            "session-0007:0",
+            "session-0016:0",
+            "session-0022:0",
+            "session-0027:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h6-0001",
+          "latency_seconds": 2.7708626670064405,
+          "logical_tokens": 2208,
+          "page_faults": 8,
+          "peak_memory_bytes": 4991468888,
+          "prediction": "QSWPB \nUPWUD \nEJQCA \nPLYNS \nABZPE \nYYAWA \nHCVOD",
+          "prefill_tokens": 305,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 61151 through the assignment chains. Return only the variable names.",
+          "references": [
+            "QSWPB",
+            "UPWUD",
+            "EJQCA",
+            "PLYNS",
+            "ABZPE",
+            "YYAWA",
+            "HCVOD"
+          ],
+          "resident_page_tokens": 242,
+          "selected_session_ids": [
+            "session-0000",
+            "session-0002",
+            "session-0003",
+            "session-0007",
+            "session-0016",
+            "session-0022",
+            "session-0027"
+          ],
+          "selected_turn_ids": [
+            "session-0000:0",
+            "session-0002:0",
+            "session-0003:0",
+            "session-0007:0",
+            "session-0016:0",
+            "session-0022:0",
+            "session-0027:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h6",
+          "time_to_first_token_seconds": 1.8664932089741342
+        },
+        {
+          "active_prompt_tokens": 307,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0000",
+            "session-0001",
+            "session-0002",
+            "session-0004",
+            "session-0005",
+            "session-0006",
+            "session-0009"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0000:0",
+            "session-0001:0",
+            "session-0002:0",
+            "session-0004:0",
+            "session-0005:0",
+            "session-0006:0",
+            "session-0009:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h6-0002",
+          "latency_seconds": 3.2592055830173194,
+          "logical_tokens": 2203,
+          "page_faults": 8,
+          "peak_memory_bytes": 4994745696,
+          "prediction": "VAR GVCYN \nVAR FDVMJ \nVAR OPRWY \nVAR MGUNI \nVAR JCQKK \nVAR GYILY \nVAR XVPXY",
+          "prefill_tokens": 307,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 95914 through the assignment chains. Return only the variable names.",
+          "references": [
+            "GVCYN",
+            "FDVMJ",
+            "OPRWY",
+            "MGUNI",
+            "JCQKK",
+            "GYILY",
+            "XVPXY"
+          ],
+          "resident_page_tokens": 244,
+          "selected_session_ids": [
+            "session-0000",
+            "session-0001",
+            "session-0002",
+            "session-0004",
+            "session-0005",
+            "session-0006",
+            "session-0009"
+          ],
+          "selected_turn_ids": [
+            "session-0000:0",
+            "session-0001:0",
+            "session-0002:0",
+            "session-0004:0",
+            "session-0005:0",
+            "session-0006:0",
+            "session-0009:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h6",
+          "time_to_first_token_seconds": 1.865532833035104
+        }
+      ],
+      "logical_to_active_ratio": 11.334002172572973,
+      "mean_active_prompt_tokens": 216.08333333333334,
+      "mean_evidence_fraction": 1.0,
+      "mean_evidence_turn_fraction": 1.0,
+      "mean_latency_seconds": 2.486495722167698,
+      "mean_prefill_tokens": 216.08333333333334,
+      "peak_memory_bytes": 4994745696,
+      "quality_score": 1.0,
+      "tasks": {
+        "variable_tracking_h1": {
+          "evidence_recall_all": 1.0,
+          "examples": 3,
+          "mean_active_prompt_tokens": 143.0,
+          "mean_latency_seconds": 2.825089513673447,
+          "quality_score": 1.0
+        },
+        "variable_tracking_h2": {
+          "evidence_recall_all": 1.0,
+          "examples": 3,
+          "mean_active_prompt_tokens": 175.0,
+          "mean_latency_seconds": 1.6712122499981585,
+          "quality_score": 1.0
+        },
+        "variable_tracking_h4": {
+          "evidence_recall_all": 1.0,
+          "examples": 3,
+          "mean_active_prompt_tokens": 240.66666666666666,
+          "mean_latency_seconds": 2.4820101666652286,
+          "quality_score": 1.0
+        },
+        "variable_tracking_h6": {
+          "evidence_recall_all": 1.0,
+          "examples": 3,
+          "mean_active_prompt_tokens": 305.6666666666667,
+          "mean_latency_seconds": 2.9676709583339593,
+          "quality_score": 1.0
+        }
+      }
+    },
+    "lexical-graph-v1": {
+      "evidence_recall_all": 1.0,
+      "evidence_turn_recall_all": 1.0,
+      "examples": [
+        {
+          "active_prompt_tokens": 491,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0009",
+            "session-0023"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0009:0",
+            "session-0023:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h1-0000",
+          "latency_seconds": 3.2268606249708682,
+          "logical_tokens": 2280,
+          "page_faults": 6,
+          "peak_memory_bytes": 5096605736,
+          "prediction": "VAR JXWVT \nVAR EWWKH",
+          "prefill_tokens": 491,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 59800 through the assignment chains. Return only the variable names.",
+          "references": [
+            "JXWVT",
+            "EWWKH"
+          ],
+          "resident_page_tokens": 421,
+          "selected_session_ids": [
+            "session-0009",
+            "session-0023",
+            "session-0042",
+            "session-0048",
+            "session-0050",
+            "session-0052",
+            "session-0054",
+            "session-0056",
+            "session-0058",
+            "session-0060",
+            "session-0062"
+          ],
+          "selected_turn_ids": [
+            "session-0009:0",
+            "session-0023:0",
+            "session-0042:0",
+            "session-0048:0",
+            "session-0050:0",
+            "session-0052:0",
+            "session-0054:0",
+            "session-0056:0",
+            "session-0058:0",
+            "session-0060:0",
+            "session-0062:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h1",
+          "time_to_first_token_seconds": 2.807618583959993
+        },
+        {
+          "active_prompt_tokens": 489,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0002",
+            "session-0011"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0002:0",
+            "session-0011:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h1-0001",
+          "latency_seconds": 3.0330500000272878,
+          "logical_tokens": 2277,
+          "page_faults": 5,
+          "peak_memory_bytes": 5094033440,
+          "prediction": "VAR NIILL \nVAR HLPUH",
+          "prefill_tokens": 489,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 55848 through the assignment chains. Return only the variable names.",
+          "references": [
+            "NIILL",
+            "HLPUH"
+          ],
+          "resident_page_tokens": 419,
+          "selected_session_ids": [
+            "session-0002",
+            "session-0011",
+            "session-0047",
+            "session-0049",
+            "session-0051",
+            "session-0053",
+            "session-0055",
+            "session-0057",
+            "session-0059",
+            "session-0061",
+            "session-0063"
+          ],
+          "selected_turn_ids": [
+            "session-0002:0",
+            "session-0011:0",
+            "session-0047:0",
+            "session-0049:0",
+            "session-0051:0",
+            "session-0053:0",
+            "session-0055:0",
+            "session-0057:0",
+            "session-0059:0",
+            "session-0061:0",
+            "session-0063:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h1",
+          "time_to_first_token_seconds": 2.7181847509928048
+        },
+        {
+          "active_prompt_tokens": 491,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0005",
+            "session-0007"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0005:0",
+            "session-0007:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h1-0002",
+          "latency_seconds": 3.1201136659947224,
+          "logical_tokens": 2274,
+          "page_faults": 5,
+          "peak_memory_bytes": 5096605736,
+          "prediction": "VAR BMCEJ \nVAR BOPBV",
+          "prefill_tokens": 491,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 80863 through the assignment chains. Return only the variable names.",
+          "references": [
+            "BMCEJ",
+            "BOPBV"
+          ],
+          "resident_page_tokens": 421,
+          "selected_session_ids": [
+            "session-0005",
+            "session-0007",
+            "session-0046",
+            "session-0048",
+            "session-0050",
+            "session-0052",
+            "session-0054",
+            "session-0056",
+            "session-0058",
+            "session-0060",
+            "session-0062"
+          ],
+          "selected_turn_ids": [
+            "session-0005:0",
+            "session-0007:0",
+            "session-0046:0",
+            "session-0048:0",
+            "session-0050:0",
+            "session-0052:0",
+            "session-0054:0",
+            "session-0056:0",
+            "session-0058:0",
+            "session-0060:0",
+            "session-0062:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h1",
+          "time_to_first_token_seconds": 2.792051333002746
+        },
+        {
+          "active_prompt_tokens": 483,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0007",
+            "session-0011",
+            "session-0030"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0007:0",
+            "session-0011:0",
+            "session-0030:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h2-0000",
+          "latency_seconds": 3.3943845000467263,
+          "logical_tokens": 2263,
+          "page_faults": 6,
+          "peak_memory_bytes": 5088184328,
+          "prediction": "VAR OJSCP\nVAR MQQGO\nVAR DAINY",
+          "prefill_tokens": 483,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 13330 through the assignment chains. Return only the variable names.",
+          "references": [
+            "OJSCP",
+            "MQQGO",
+            "DAINY"
+          ],
+          "resident_page_tokens": 412,
+          "selected_session_ids": [
+            "session-0007",
+            "session-0011",
+            "session-0030",
+            "session-0048",
+            "session-0050",
+            "session-0052",
+            "session-0054",
+            "session-0056",
+            "session-0058",
+            "session-0060",
+            "session-0062"
+          ],
+          "selected_turn_ids": [
+            "session-0007:0",
+            "session-0011:0",
+            "session-0030:0",
+            "session-0048:0",
+            "session-0050:0",
+            "session-0052:0",
+            "session-0054:0",
+            "session-0056:0",
+            "session-0058:0",
+            "session-0060:0",
+            "session-0062:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h2",
+          "time_to_first_token_seconds": 2.8190421250183135
+        },
+        {
+          "active_prompt_tokens": 509,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0018",
+            "session-0022",
+            "session-0045"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0018:0",
+            "session-0022:0",
+            "session-0045:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h2-0001",
+          "latency_seconds": 3.645149832998868,
+          "logical_tokens": 2260,
+          "page_faults": 6,
+          "peak_memory_bytes": 5111138404,
+          "prediction": "VAR EHAGZ \nVAR ZIIWB \nVAR YHQFT \nVAR UGERE \nVAR OOYYP",
+          "prefill_tokens": 509,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 66340 through the assignment chains. Return only the variable names.",
+          "references": [
+            "EHAGZ",
+            "ZIIWB",
+            "YHQFT"
+          ],
+          "resident_page_tokens": 433,
+          "selected_session_ids": [
+            "session-0018",
+            "session-0022",
+            "session-0045",
+            "session-0047",
+            "session-0049",
+            "session-0053",
+            "session-0055",
+            "session-0056",
+            "session-0057",
+            "session-0059",
+            "session-0061",
+            "session-0063"
+          ],
+          "selected_turn_ids": [
+            "session-0018:0",
+            "session-0022:0",
+            "session-0045:0",
+            "session-0047:0",
+            "session-0049:0",
+            "session-0053:0",
+            "session-0055:0",
+            "session-0056:0",
+            "session-0057:0",
+            "session-0059:0",
+            "session-0061:0",
+            "session-0063:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h2",
+          "time_to_first_token_seconds": 2.71228658297332
+        },
+        {
+          "active_prompt_tokens": 485,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0003",
+            "session-0012",
+            "session-0019"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0003:0",
+            "session-0012:0",
+            "session-0019:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h2-0002",
+          "latency_seconds": 3.4822594999568537,
+          "logical_tokens": 2263,
+          "page_faults": 6,
+          "peak_memory_bytes": 5090035728,
+          "prediction": "VAR NDZNM\nVAR BVXCL\nVAR NFKYP",
+          "prefill_tokens": 485,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 22156 through the assignment chains. Return only the variable names.",
+          "references": [
+            "NDZNM",
+            "BVXCL",
+            "NFKYP"
+          ],
+          "resident_page_tokens": 414,
+          "selected_session_ids": [
+            "session-0003",
+            "session-0012",
+            "session-0019",
+            "session-0046",
+            "session-0048",
+            "session-0050",
+            "session-0052",
+            "session-0056",
+            "session-0058",
+            "session-0060",
+            "session-0062"
+          ],
+          "selected_turn_ids": [
+            "session-0003:0",
+            "session-0012:0",
+            "session-0019:0",
+            "session-0046:0",
+            "session-0048:0",
+            "session-0050:0",
+            "session-0052:0",
+            "session-0056:0",
+            "session-0058:0",
+            "session-0060:0",
+            "session-0062:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h2",
+          "time_to_first_token_seconds": 2.9618763749022037
+        },
+        {
+          "active_prompt_tokens": 511,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0002",
+            "session-0027",
+            "session-0029",
+            "session-0032",
+            "session-0037"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0002:0",
+            "session-0027:0",
+            "session-0029:0",
+            "session-0032:0",
+            "session-0037:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h4-0000",
+          "latency_seconds": 3.9967940830392763,
+          "logical_tokens": 2232,
+          "page_faults": 7,
+          "peak_memory_bytes": 5113268332,
+          "prediction": "VAR VPVVW \nVAR LDWKC \nVAR YIIPX \nVAR VLTVP \nVAR INAMR",
+          "prefill_tokens": 511,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 85039 through the assignment chains. Return only the variable names.",
+          "references": [
+            "VPVVW",
+            "LDWKC",
+            "YIIPX",
+            "VLTVP",
+            "INAMR"
+          ],
+          "resident_page_tokens": 435,
+          "selected_session_ids": [
+            "session-0002",
+            "session-0027",
+            "session-0029",
+            "session-0032",
+            "session-0037",
+            "session-0048",
+            "session-0050",
+            "session-0052",
+            "session-0056",
+            "session-0058",
+            "session-0060",
+            "session-0062"
+          ],
+          "selected_turn_ids": [
+            "session-0002:0",
+            "session-0027:0",
+            "session-0029:0",
+            "session-0032:0",
+            "session-0037:0",
+            "session-0048:0",
+            "session-0050:0",
+            "session-0052:0",
+            "session-0056:0",
+            "session-0058:0",
+            "session-0060:0",
+            "session-0062:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h4",
+          "time_to_first_token_seconds": 3.085235958045814
+        },
+        {
+          "active_prompt_tokens": 509,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0007",
+            "session-0018",
+            "session-0023",
+            "session-0029",
+            "session-0033"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0007:0",
+            "session-0018:0",
+            "session-0023:0",
+            "session-0029:0",
+            "session-0033:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h4-0001",
+          "latency_seconds": 3.8334556249901652,
+          "logical_tokens": 2230,
+          "page_faults": 7,
+          "peak_memory_bytes": 5111138404,
+          "prediction": "VGHMU \nWWAZA \nJKOJA \nQFYRR \nOAIRX",
+          "prefill_tokens": 509,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 51642 through the assignment chains. Return only the variable names.",
+          "references": [
+            "VGHMU",
+            "WWAZA",
+            "JKOJA",
+            "QFYRR",
+            "OAIRX"
+          ],
+          "resident_page_tokens": 433,
+          "selected_session_ids": [
+            "session-0007",
+            "session-0018",
+            "session-0023",
+            "session-0029",
+            "session-0033",
+            "session-0049",
+            "session-0053",
+            "session-0055",
+            "session-0057",
+            "session-0059",
+            "session-0061",
+            "session-0063"
+          ],
+          "selected_turn_ids": [
+            "session-0007:0",
+            "session-0018:0",
+            "session-0023:0",
+            "session-0029:0",
+            "session-0033:0",
+            "session-0049:0",
+            "session-0053:0",
+            "session-0055:0",
+            "session-0057:0",
+            "session-0059:0",
+            "session-0061:0",
+            "session-0063:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h4",
+          "time_to_first_token_seconds": 2.9611664170515724
+        },
+        {
+          "active_prompt_tokens": 506,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0001",
+            "session-0004",
+            "session-0008",
+            "session-0023",
+            "session-0026"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0001:0",
+            "session-0004:0",
+            "session-0008:0",
+            "session-0023:0",
+            "session-0026:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h4-0002",
+          "latency_seconds": 3.645614916982595,
+          "logical_tokens": 2231,
+          "page_faults": 6,
+          "peak_memory_bytes": 5108713560,
+          "prediction": "VAR MQZTR \nVAR JZGLO \nVAR GEQXY \nVAR HBNOZ \nVAR KUPXG",
+          "prefill_tokens": 506,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 10888 through the assignment chains. Return only the variable names.",
+          "references": [
+            "MQZTR",
+            "JZGLO",
+            "GEQXY",
+            "HBNOZ",
+            "KUPXG"
+          ],
+          "resident_page_tokens": 429,
+          "selected_session_ids": [
+            "session-0001",
+            "session-0004",
+            "session-0008",
+            "session-0023",
+            "session-0026",
+            "session-0052",
+            "session-0054",
+            "session-0056",
+            "session-0057",
+            "session-0058",
+            "session-0060",
+            "session-0062"
+          ],
+          "selected_turn_ids": [
+            "session-0001:0",
+            "session-0004:0",
+            "session-0008:0",
+            "session-0023:0",
+            "session-0026:0",
+            "session-0052:0",
+            "session-0054:0",
+            "session-0056:0",
+            "session-0057:0",
+            "session-0058:0",
+            "session-0060:0",
+            "session-0062:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h4",
+          "time_to_first_token_seconds": 2.805982582969591
+        },
+        {
+          "active_prompt_tokens": 491,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0007",
+            "session-0009",
+            "session-0012",
+            "session-0015",
+            "session-0018",
+            "session-0020",
+            "session-0030"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0007:0",
+            "session-0009:0",
+            "session-0012:0",
+            "session-0015:0",
+            "session-0018:0",
+            "session-0020:0",
+            "session-0030:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h6-0000",
+          "latency_seconds": 4.1254384579951875,
+          "logical_tokens": 2205,
+          "page_faults": 8,
+          "peak_memory_bytes": 5096605736,
+          "prediction": "VAR UVQAI \nVAR APFZG \nVAR QMFKK \nVAR DCRYI \nVAR RPGHG \nVAR CCGWR \nVAR OTWRC",
+          "prefill_tokens": 491,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 23086 through the assignment chains. Return only the variable names.",
+          "references": [
+            "UVQAI",
+            "APFZG",
+            "QMFKK",
+            "DCRYI",
+            "RPGHG",
+            "CCGWR",
+            "OTWRC"
+          ],
+          "resident_page_tokens": 412,
+          "selected_session_ids": [
+            "session-0007",
+            "session-0009",
+            "session-0012",
+            "session-0015",
+            "session-0018",
+            "session-0020",
+            "session-0030",
+            "session-0050",
+            "session-0056",
+            "session-0058",
+            "session-0061",
+            "session-0062"
+          ],
+          "selected_turn_ids": [
+            "session-0007:0",
+            "session-0009:0",
+            "session-0012:0",
+            "session-0015:0",
+            "session-0018:0",
+            "session-0020:0",
+            "session-0030:0",
+            "session-0050:0",
+            "session-0056:0",
+            "session-0058:0",
+            "session-0061:0",
+            "session-0062:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h6",
+          "time_to_first_token_seconds": 2.8405186670133844
+        },
+        {
+          "active_prompt_tokens": 499,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0000",
+            "session-0002",
+            "session-0003",
+            "session-0007",
+            "session-0016",
+            "session-0022",
+            "session-0027"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0000:0",
+            "session-0002:0",
+            "session-0003:0",
+            "session-0007:0",
+            "session-0016:0",
+            "session-0022:0",
+            "session-0027:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h6-0001",
+          "latency_seconds": 4.114520167000592,
+          "logical_tokens": 2208,
+          "page_faults": 8,
+          "peak_memory_bytes": 5105027144,
+          "prediction": "QSWPB \nUPWUD \nEJQCA \nPLYNS \nABZPE \nYYAWA \nHCVOD",
+          "prefill_tokens": 499,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 61151 through the assignment chains. Return only the variable names.",
+          "references": [
+            "QSWPB",
+            "UPWUD",
+            "EJQCA",
+            "PLYNS",
+            "ABZPE",
+            "YYAWA",
+            "HCVOD"
+          ],
+          "resident_page_tokens": 421,
+          "selected_session_ids": [
+            "session-0000",
+            "session-0002",
+            "session-0003",
+            "session-0007",
+            "session-0016",
+            "session-0022",
+            "session-0027",
+            "session-0053",
+            "session-0055",
+            "session-0057",
+            "session-0059",
+            "session-0063"
+          ],
+          "selected_turn_ids": [
+            "session-0000:0",
+            "session-0002:0",
+            "session-0003:0",
+            "session-0007:0",
+            "session-0016:0",
+            "session-0022:0",
+            "session-0027:0",
+            "session-0053:0",
+            "session-0055:0",
+            "session-0057:0",
+            "session-0059:0",
+            "session-0063:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h6",
+          "time_to_first_token_seconds": 3.0658819579984993
+        },
+        {
+          "active_prompt_tokens": 499,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0000",
+            "session-0001",
+            "session-0002",
+            "session-0004",
+            "session-0005",
+            "session-0006",
+            "session-0009"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0000:0",
+            "session-0001:0",
+            "session-0002:0",
+            "session-0004:0",
+            "session-0005:0",
+            "session-0006:0",
+            "session-0009:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h6-0002",
+          "latency_seconds": 4.331063166027889,
+          "logical_tokens": 2203,
+          "page_faults": 8,
+          "peak_memory_bytes": 5105027144,
+          "prediction": "VAR GVCYN \nVAR FDVMJ \nVAR OPRWY \nVAR MGUNI \nVAR JCQKK \nVAR GYILY \nVAR XVPXY",
+          "prefill_tokens": 499,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 95914 through the assignment chains. Return only the variable names.",
+          "references": [
+            "GVCYN",
+            "FDVMJ",
+            "OPRWY",
+            "MGUNI",
+            "JCQKK",
+            "GYILY",
+            "XVPXY"
+          ],
+          "resident_page_tokens": 421,
+          "selected_session_ids": [
+            "session-0000",
+            "session-0001",
+            "session-0002",
+            "session-0004",
+            "session-0005",
+            "session-0006",
+            "session-0009",
+            "session-0052",
+            "session-0054",
+            "session-0056",
+            "session-0058",
+            "session-0060"
+          ],
+          "selected_turn_ids": [
+            "session-0000:0",
+            "session-0001:0",
+            "session-0002:0",
+            "session-0004:0",
+            "session-0005:0",
+            "session-0006:0",
+            "session-0009:0",
+            "session-0052:0",
+            "session-0054:0",
+            "session-0056:0",
+            "session-0058:0",
+            "session-0060:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h6",
+          "time_to_first_token_seconds": 2.9770529590314254
+        }
+      ],
+      "logical_to_active_ratio": 4.517616652443978,
+      "mean_active_prompt_tokens": 496.9166666666667,
+      "mean_evidence_fraction": 1.0,
+      "mean_evidence_turn_fraction": 1.0,
+      "mean_latency_seconds": 3.6623920450025857,
+      "mean_prefill_tokens": 496.9166666666667,
+      "peak_memory_bytes": 5113268332,
+      "quality_score": 1.0,
+      "tasks": {
+        "variable_tracking_h1": {
+          "evidence_recall_all": 1.0,
+          "examples": 3,
+          "mean_active_prompt_tokens": 490.3333333333333,
+          "mean_latency_seconds": 3.1266747636642926,
+          "quality_score": 1.0
+        },
+        "variable_tracking_h2": {
+          "evidence_recall_all": 1.0,
+          "examples": 3,
+          "mean_active_prompt_tokens": 492.3333333333333,
+          "mean_latency_seconds": 3.507264611000816,
+          "quality_score": 1.0
+        },
+        "variable_tracking_h4": {
+          "evidence_recall_all": 1.0,
+          "examples": 3,
+          "mean_active_prompt_tokens": 508.6666666666667,
+          "mean_latency_seconds": 3.8252882083373456,
+          "quality_score": 1.0
+        },
+        "variable_tracking_h6": {
+          "evidence_recall_all": 1.0,
+          "examples": 3,
+          "mean_active_prompt_tokens": 496.3333333333333,
+          "mean_latency_seconds": 4.190340597007889,
+          "quality_score": 1.0
+        }
+      }
+    },
+    "oracle-evidence": {
+      "evidence_recall_all": 1.0,
+      "evidence_turn_recall_all": 1.0,
+      "examples": [
+        {
+          "active_prompt_tokens": 487,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0009",
+            "session-0023"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0009:0",
+            "session-0023:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h1-0000",
+          "latency_seconds": 3.25755720899906,
+          "logical_tokens": 2280,
+          "page_faults": 6,
+          "peak_memory_bytes": 5092182040,
+          "prediction": "VAR JXWVT\nVAR EWWKH",
+          "prefill_tokens": 487,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 59800 through the assignment chains. Return only the variable names.",
+          "references": [
+            "JXWVT",
+            "EWWKH"
+          ],
+          "resident_page_tokens": 417,
+          "selected_session_ids": [
+            "session-0009",
+            "session-0023",
+            "session-0036",
+            "session-0038",
+            "session-0042",
+            "session-0048",
+            "session-0050",
+            "session-0054",
+            "session-0056",
+            "session-0060",
+            "session-0062"
+          ],
+          "selected_turn_ids": [
+            "session-0009:0",
+            "session-0023:0",
+            "session-0036:0",
+            "session-0038:0",
+            "session-0042:0",
+            "session-0048:0",
+            "session-0050:0",
+            "session-0054:0",
+            "session-0056:0",
+            "session-0060:0",
+            "session-0062:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h1",
+          "time_to_first_token_seconds": 2.891884333046619
+        },
+        {
+          "active_prompt_tokens": 483,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0002",
+            "session-0011"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0002:0",
+            "session-0011:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h1-0001",
+          "latency_seconds": 3.1294597500236705,
+          "logical_tokens": 2277,
+          "page_faults": 6,
+          "peak_memory_bytes": 5088184328,
+          "prediction": "VAR NIILL \nVAR HLPUH",
+          "prefill_tokens": 483,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 55848 through the assignment chains. Return only the variable names.",
+          "references": [
+            "NIILL",
+            "HLPUH"
+          ],
+          "resident_page_tokens": 413,
+          "selected_session_ids": [
+            "session-0002",
+            "session-0011",
+            "session-0035",
+            "session-0041",
+            "session-0043",
+            "session-0047",
+            "session-0049",
+            "session-0053",
+            "session-0055",
+            "session-0059",
+            "session-0061"
+          ],
+          "selected_turn_ids": [
+            "session-0002:0",
+            "session-0011:0",
+            "session-0035:0",
+            "session-0041:0",
+            "session-0043:0",
+            "session-0047:0",
+            "session-0049:0",
+            "session-0053:0",
+            "session-0055:0",
+            "session-0059:0",
+            "session-0061:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h1",
+          "time_to_first_token_seconds": 2.8049973329761997
+        },
+        {
+          "active_prompt_tokens": 485,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0005",
+            "session-0007"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0005:0",
+            "session-0007:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h1-0002",
+          "latency_seconds": 3.0787142910412513,
+          "logical_tokens": 2274,
+          "page_faults": 6,
+          "peak_memory_bytes": 5090035728,
+          "prediction": "VAR BMCEJ \nVAR BOPBV",
+          "prefill_tokens": 485,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 80863 through the assignment chains. Return only the variable names.",
+          "references": [
+            "BMCEJ",
+            "BOPBV"
+          ],
+          "resident_page_tokens": 415,
+          "selected_session_ids": [
+            "session-0005",
+            "session-0007",
+            "session-0034",
+            "session-0036",
+            "session-0040",
+            "session-0046",
+            "session-0048",
+            "session-0052",
+            "session-0054",
+            "session-0058",
+            "session-0060"
+          ],
+          "selected_turn_ids": [
+            "session-0005:0",
+            "session-0007:0",
+            "session-0034:0",
+            "session-0036:0",
+            "session-0040:0",
+            "session-0046:0",
+            "session-0048:0",
+            "session-0052:0",
+            "session-0054:0",
+            "session-0058:0",
+            "session-0060:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h1",
+          "time_to_first_token_seconds": 2.7658940410474315
+        },
+        {
+          "active_prompt_tokens": 479,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0007",
+            "session-0011",
+            "session-0030"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0007:0",
+            "session-0011:0",
+            "session-0030:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h2-0000",
+          "latency_seconds": 3.2392143339966424,
+          "logical_tokens": 2263,
+          "page_faults": 5,
+          "peak_memory_bytes": 5118035972,
+          "prediction": "VAR OJSCP \nVAR MQQGO \nVAR DAINY",
+          "prefill_tokens": 479,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 13330 through the assignment chains. Return only the variable names.",
+          "references": [
+            "OJSCP",
+            "MQQGO",
+            "DAINY"
+          ],
+          "resident_page_tokens": 408,
+          "selected_session_ids": [
+            "session-0007",
+            "session-0011",
+            "session-0030",
+            "session-0042",
+            "session-0044",
+            "session-0048",
+            "session-0050",
+            "session-0054",
+            "session-0056",
+            "session-0060",
+            "session-0062"
+          ],
+          "selected_turn_ids": [
+            "session-0007:0",
+            "session-0011:0",
+            "session-0030:0",
+            "session-0042:0",
+            "session-0044:0",
+            "session-0048:0",
+            "session-0050:0",
+            "session-0054:0",
+            "session-0056:0",
+            "session-0060:0",
+            "session-0062:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h2",
+          "time_to_first_token_seconds": 2.7209390419884585
+        },
+        {
+          "active_prompt_tokens": 511,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0018",
+            "session-0022",
+            "session-0045"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0018:0",
+            "session-0022:0",
+            "session-0045:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h2-0001",
+          "latency_seconds": 3.5895616249763407,
+          "logical_tokens": 2260,
+          "page_faults": 6,
+          "peak_memory_bytes": 5113268332,
+          "prediction": "VAR EHAGZ \nVAR ZIIWB \nVAR YHQFT \nVAR OOYYP",
+          "prefill_tokens": 511,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 66340 through the assignment chains. Return only the variable names.",
+          "references": [
+            "EHAGZ",
+            "ZIIWB",
+            "YHQFT"
+          ],
+          "resident_page_tokens": 436,
+          "selected_session_ids": [
+            "session-0018",
+            "session-0022",
+            "session-0037",
+            "session-0041",
+            "session-0043",
+            "session-0045",
+            "session-0047",
+            "session-0049",
+            "session-0053",
+            "session-0055",
+            "session-0059",
+            "session-0061"
+          ],
+          "selected_turn_ids": [
+            "session-0018:0",
+            "session-0022:0",
+            "session-0037:0",
+            "session-0041:0",
+            "session-0043:0",
+            "session-0045:0",
+            "session-0047:0",
+            "session-0049:0",
+            "session-0053:0",
+            "session-0055:0",
+            "session-0059:0",
+            "session-0061:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h2",
+          "time_to_first_token_seconds": 2.9006335000158288
+        },
+        {
+          "active_prompt_tokens": 479,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0003",
+            "session-0012",
+            "session-0019"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0003:0",
+            "session-0012:0",
+            "session-0019:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h2-0002",
+          "latency_seconds": 3.32162162498571,
+          "logical_tokens": 2263,
+          "page_faults": 6,
+          "peak_memory_bytes": 5118035972,
+          "prediction": "VAR NDZNM\nVAR BVXCL\nVAR NFKYP",
+          "prefill_tokens": 479,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 22156 through the assignment chains. Return only the variable names.",
+          "references": [
+            "NDZNM",
+            "BVXCL",
+            "NFKYP"
+          ],
+          "resident_page_tokens": 408,
+          "selected_session_ids": [
+            "session-0003",
+            "session-0012",
+            "session-0019",
+            "session-0036",
+            "session-0040",
+            "session-0042",
+            "session-0046",
+            "session-0048",
+            "session-0052",
+            "session-0058",
+            "session-0060"
+          ],
+          "selected_turn_ids": [
+            "session-0003:0",
+            "session-0012:0",
+            "session-0019:0",
+            "session-0036:0",
+            "session-0040:0",
+            "session-0042:0",
+            "session-0046:0",
+            "session-0048:0",
+            "session-0052:0",
+            "session-0058:0",
+            "session-0060:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h2",
+          "time_to_first_token_seconds": 2.850769374985248
+        },
+        {
+          "active_prompt_tokens": 507,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0002",
+            "session-0027",
+            "session-0029",
+            "session-0032",
+            "session-0037"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0002:0",
+            "session-0027:0",
+            "session-0029:0",
+            "session-0032:0",
+            "session-0037:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h4-0000",
+          "latency_seconds": 3.890165042015724,
+          "logical_tokens": 2232,
+          "page_faults": 4,
+          "peak_memory_bytes": 5109303388,
+          "prediction": "VAR VPVVW \nVAR LDWKC \nVAR YIIPX \nVAR VLTVP \nVAR INAMR",
+          "prefill_tokens": 507,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 85039 through the assignment chains. Return only the variable names.",
+          "references": [
+            "VPVVW",
+            "LDWKC",
+            "YIIPX",
+            "VLTVP",
+            "INAMR"
+          ],
+          "resident_page_tokens": 431,
+          "selected_session_ids": [
+            "session-0002",
+            "session-0027",
+            "session-0029",
+            "session-0032",
+            "session-0037",
+            "session-0042",
+            "session-0044",
+            "session-0048",
+            "session-0050",
+            "session-0056",
+            "session-0060",
+            "session-0062"
+          ],
+          "selected_turn_ids": [
+            "session-0002:0",
+            "session-0027:0",
+            "session-0029:0",
+            "session-0032:0",
+            "session-0037:0",
+            "session-0042:0",
+            "session-0044:0",
+            "session-0048:0",
+            "session-0050:0",
+            "session-0056:0",
+            "session-0060:0",
+            "session-0062:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h4",
+          "time_to_first_token_seconds": 2.904003917996306
+        },
+        {
+          "active_prompt_tokens": 505,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0007",
+            "session-0018",
+            "session-0023",
+            "session-0029",
+            "session-0033"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0007:0",
+            "session-0018:0",
+            "session-0023:0",
+            "session-0029:0",
+            "session-0033:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h4-0001",
+          "latency_seconds": 3.6616669159848243,
+          "logical_tokens": 2230,
+          "page_faults": 4,
+          "peak_memory_bytes": 5106780244,
+          "prediction": "VAR VGHMU \nVAR WWAZA \nVAR JKOJA \nVAR QFYRR \nVAR OAIRX",
+          "prefill_tokens": 505,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 51642 through the assignment chains. Return only the variable names.",
+          "references": [
+            "VGHMU",
+            "WWAZA",
+            "JKOJA",
+            "QFYRR",
+            "OAIRX"
+          ],
+          "resident_page_tokens": 429,
+          "selected_session_ids": [
+            "session-0007",
+            "session-0018",
+            "session-0023",
+            "session-0029",
+            "session-0033",
+            "session-0037",
+            "session-0047",
+            "session-0049",
+            "session-0053",
+            "session-0055",
+            "session-0059",
+            "session-0061"
+          ],
+          "selected_turn_ids": [
+            "session-0007:0",
+            "session-0018:0",
+            "session-0023:0",
+            "session-0029:0",
+            "session-0033:0",
+            "session-0037:0",
+            "session-0047:0",
+            "session-0049:0",
+            "session-0053:0",
+            "session-0055:0",
+            "session-0059:0",
+            "session-0061:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h4",
+          "time_to_first_token_seconds": 2.8912689999560826
+        },
+        {
+          "active_prompt_tokens": 508,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0001",
+            "session-0004",
+            "session-0008",
+            "session-0023",
+            "session-0026"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0001:0",
+            "session-0004:0",
+            "session-0008:0",
+            "session-0023:0",
+            "session-0026:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h4-0002",
+          "latency_seconds": 3.8992435410036705,
+          "logical_tokens": 2231,
+          "page_faults": 4,
+          "peak_memory_bytes": 5110843488,
+          "prediction": "VAR MQZTR \nVAR JZGLO \nVAR GEQXY \nVAR HBNOZ \nVAR KUPXG",
+          "prefill_tokens": 508,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 10888 through the assignment chains. Return only the variable names.",
+          "references": [
+            "MQZTR",
+            "JZGLO",
+            "GEQXY",
+            "HBNOZ",
+            "KUPXG"
+          ],
+          "resident_page_tokens": 432,
+          "selected_session_ids": [
+            "session-0001",
+            "session-0004",
+            "session-0008",
+            "session-0023",
+            "session-0026",
+            "session-0042",
+            "session-0046",
+            "session-0048",
+            "session-0052",
+            "session-0054",
+            "session-0058",
+            "session-0060"
+          ],
+          "selected_turn_ids": [
+            "session-0001:0",
+            "session-0004:0",
+            "session-0008:0",
+            "session-0023:0",
+            "session-0026:0",
+            "session-0042:0",
+            "session-0046:0",
+            "session-0048:0",
+            "session-0052:0",
+            "session-0054:0",
+            "session-0058:0",
+            "session-0060:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h4",
+          "time_to_first_token_seconds": 2.9605465829372406
+        },
+        {
+          "active_prompt_tokens": 495,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0007",
+            "session-0009",
+            "session-0012",
+            "session-0015",
+            "session-0018",
+            "session-0020",
+            "session-0030"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0007:0",
+            "session-0009:0",
+            "session-0012:0",
+            "session-0015:0",
+            "session-0018:0",
+            "session-0020:0",
+            "session-0030:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h6-0000",
+          "latency_seconds": 4.074074541975278,
+          "logical_tokens": 2205,
+          "page_faults": 3,
+          "peak_memory_bytes": 5100603448,
+          "prediction": "VAR UVQAI \nVAR APFZG \nVAR QMFKK \nVAR DCRYI \nVAR RPGHG \nVAR CCGWR \nVAR OTWRC",
+          "prefill_tokens": 495,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 23086 through the assignment chains. Return only the variable names.",
+          "references": [
+            "UVQAI",
+            "APFZG",
+            "QMFKK",
+            "DCRYI",
+            "RPGHG",
+            "CCGWR",
+            "OTWRC"
+          ],
+          "resident_page_tokens": 417,
+          "selected_session_ids": [
+            "session-0007",
+            "session-0009",
+            "session-0012",
+            "session-0015",
+            "session-0018",
+            "session-0020",
+            "session-0030",
+            "session-0044",
+            "session-0048",
+            "session-0050",
+            "session-0056",
+            "session-0062"
+          ],
+          "selected_turn_ids": [
+            "session-0007:0",
+            "session-0009:0",
+            "session-0012:0",
+            "session-0015:0",
+            "session-0018:0",
+            "session-0020:0",
+            "session-0030:0",
+            "session-0044:0",
+            "session-0048:0",
+            "session-0050:0",
+            "session-0056:0",
+            "session-0062:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h6",
+          "time_to_first_token_seconds": 2.8370455839904025
+        },
+        {
+          "active_prompt_tokens": 495,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0000",
+            "session-0002",
+            "session-0003",
+            "session-0007",
+            "session-0016",
+            "session-0022",
+            "session-0027"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0000:0",
+            "session-0002:0",
+            "session-0003:0",
+            "session-0007:0",
+            "session-0016:0",
+            "session-0022:0",
+            "session-0027:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h6-0001",
+          "latency_seconds": 4.118560334027279,
+          "logical_tokens": 2208,
+          "page_faults": 3,
+          "peak_memory_bytes": 5100603448,
+          "prediction": "QSWPB \nUPWUD \nEJQCA \nPLYNS \nABZPE \nYYAWA \nHCVOD",
+          "prefill_tokens": 495,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 61151 through the assignment chains. Return only the variable names.",
+          "references": [
+            "QSWPB",
+            "UPWUD",
+            "EJQCA",
+            "PLYNS",
+            "ABZPE",
+            "YYAWA",
+            "HCVOD"
+          ],
+          "resident_page_tokens": 417,
+          "selected_session_ids": [
+            "session-0000",
+            "session-0002",
+            "session-0003",
+            "session-0007",
+            "session-0016",
+            "session-0022",
+            "session-0027",
+            "session-0041",
+            "session-0043",
+            "session-0053",
+            "session-0055",
+            "session-0059"
+          ],
+          "selected_turn_ids": [
+            "session-0000:0",
+            "session-0002:0",
+            "session-0003:0",
+            "session-0007:0",
+            "session-0016:0",
+            "session-0022:0",
+            "session-0027:0",
+            "session-0041:0",
+            "session-0043:0",
+            "session-0053:0",
+            "session-0055:0",
+            "session-0059:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h6",
+          "time_to_first_token_seconds": 2.9769766670069657
+        },
+        {
+          "active_prompt_tokens": 497,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 1.0,
+          "evidence_recall_all": true,
+          "evidence_session_ids": [
+            "session-0000",
+            "session-0001",
+            "session-0002",
+            "session-0004",
+            "session-0005",
+            "session-0006",
+            "session-0009"
+          ],
+          "evidence_turn_fraction": 1.0,
+          "evidence_turn_ids": [
+            "session-0000:0",
+            "session-0001:0",
+            "session-0002:0",
+            "session-0004:0",
+            "session-0005:0",
+            "session-0006:0",
+            "session-0009:0"
+          ],
+          "evidence_turn_recall_all": true,
+          "example_id": "ruler-variable-h6-0002",
+          "latency_seconds": 4.26944166701287,
+          "logical_tokens": 2203,
+          "page_faults": 2,
+          "peak_memory_bytes": 5102454848,
+          "prediction": "VAR GVCYN \nVAR FDVMJ \nVAR OPRWY \nVAR MGUNI \nVAR JCQKK \nVAR GYILY \nVAR XVPXY",
+          "prefill_tokens": 497,
+          "quality_score": 1.0,
+          "question": "Find every variable assigned the value 95914 through the assignment chains. Return only the variable names.",
+          "references": [
+            "GVCYN",
+            "FDVMJ",
+            "OPRWY",
+            "MGUNI",
+            "JCQKK",
+            "GYILY",
+            "XVPXY"
+          ],
+          "resident_page_tokens": 419,
+          "selected_session_ids": [
+            "session-0000",
+            "session-0001",
+            "session-0002",
+            "session-0004",
+            "session-0005",
+            "session-0006",
+            "session-0009",
+            "session-0048",
+            "session-0052",
+            "session-0054",
+            "session-0058",
+            "session-0060"
+          ],
+          "selected_turn_ids": [
+            "session-0000:0",
+            "session-0001:0",
+            "session-0002:0",
+            "session-0004:0",
+            "session-0005:0",
+            "session-0006:0",
+            "session-0009:0",
+            "session-0048:0",
+            "session-0052:0",
+            "session-0054:0",
+            "session-0058:0",
+            "session-0060:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h6",
+          "time_to_first_token_seconds": 2.9767468749778345
+        }
+      ],
+      "logical_to_active_ratio": 4.542825877985911,
+      "mean_active_prompt_tokens": 494.25,
+      "mean_evidence_fraction": 1.0,
+      "mean_evidence_turn_fraction": 1.0,
+      "mean_latency_seconds": 3.6274400730035268,
+      "mean_prefill_tokens": 494.25,
+      "peak_memory_bytes": 5118035972,
+      "quality_score": 1.0,
+      "tasks": {
+        "variable_tracking_h1": {
+          "evidence_recall_all": 1.0,
+          "examples": 3,
+          "mean_active_prompt_tokens": 485.0,
+          "mean_latency_seconds": 3.1552437500213273,
+          "quality_score": 1.0
+        },
+        "variable_tracking_h2": {
+          "evidence_recall_all": 1.0,
+          "examples": 3,
+          "mean_active_prompt_tokens": 489.6666666666667,
+          "mean_latency_seconds": 3.3834658613195643,
+          "quality_score": 1.0
+        },
+        "variable_tracking_h4": {
+          "evidence_recall_all": 1.0,
+          "examples": 3,
+          "mean_active_prompt_tokens": 506.6666666666667,
+          "mean_latency_seconds": 3.8170251663347394,
+          "quality_score": 1.0
+        },
+        "variable_tracking_h6": {
+          "evidence_recall_all": 1.0,
+          "examples": 3,
+          "mean_active_prompt_tokens": 495.6666666666667,
+          "mean_latency_seconds": 4.154025514338476,
+          "quality_score": 1.0
+        }
+      }
+    },
+    "retrieval-only": {
+      "evidence_recall_all": 0.0,
+      "evidence_turn_recall_all": 0.0,
+      "examples": [
+        {
+          "active_prompt_tokens": 492,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 0.5,
+          "evidence_recall_all": false,
+          "evidence_session_ids": [
+            "session-0009",
+            "session-0023"
+          ],
+          "evidence_turn_fraction": 0.5,
+          "evidence_turn_ids": [
+            "session-0009:0",
+            "session-0023:0"
+          ],
+          "evidence_turn_recall_all": false,
+          "example_id": "ruler-variable-h1-0000",
+          "latency_seconds": 2.9982657080399804,
+          "logical_tokens": 2280,
+          "page_faults": 8,
+          "peak_memory_bytes": 5098162220,
+          "prediction": "VAR JXWVT = 59800",
+          "prefill_tokens": 492,
+          "quality_score": 0.5,
+          "question": "Find every variable assigned the value 59800 through the assignment chains. Return only the variable names.",
+          "references": [
+            "JXWVT",
+            "EWWKH"
+          ],
+          "resident_page_tokens": 423,
+          "selected_session_ids": [
+            "session-0009",
+            "session-0032",
+            "session-0036",
+            "session-0038",
+            "session-0042",
+            "session-0048",
+            "session-0050",
+            "session-0054",
+            "session-0056",
+            "session-0060",
+            "session-0062"
+          ],
+          "selected_turn_ids": [
+            "session-0009:0",
+            "session-0032:0",
+            "session-0036:0",
+            "session-0038:0",
+            "session-0042:0",
+            "session-0048:0",
+            "session-0050:0",
+            "session-0054:0",
+            "session-0056:0",
+            "session-0060:0",
+            "session-0062:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h1",
+          "time_to_first_token_seconds": 2.7161927920533344
+        },
+        {
+          "active_prompt_tokens": 490,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 0.5,
+          "evidence_recall_all": false,
+          "evidence_session_ids": [
+            "session-0002",
+            "session-0011"
+          ],
+          "evidence_turn_fraction": 0.5,
+          "evidence_turn_ids": [
+            "session-0002:0",
+            "session-0011:0"
+          ],
+          "evidence_turn_recall_all": false,
+          "example_id": "ruler-variable-h1-0001",
+          "latency_seconds": 3.816731582977809,
+          "logical_tokens": 2277,
+          "page_faults": 8,
+          "peak_memory_bytes": 5096015908,
+          "prediction": "[document]\n[Session session-0002; date: 2025-01-03]\nDOCUMENT: VAR NIILL = 55848",
+          "prefill_tokens": 490,
+          "quality_score": 0.5,
+          "question": "Find every variable assigned the value 55848 through the assignment chains. Return only the variable names.",
+          "references": [
+            "NIILL",
+            "HLPUH"
+          ],
+          "resident_page_tokens": 421,
+          "selected_session_ids": [
+            "session-0002",
+            "session-0031",
+            "session-0035",
+            "session-0041",
+            "session-0043",
+            "session-0047",
+            "session-0049",
+            "session-0053",
+            "session-0055",
+            "session-0059",
+            "session-0061"
+          ],
+          "selected_turn_ids": [
+            "session-0002:0",
+            "session-0031:0",
+            "session-0035:0",
+            "session-0041:0",
+            "session-0043:0",
+            "session-0047:0",
+            "session-0049:0",
+            "session-0053:0",
+            "session-0055:0",
+            "session-0059:0",
+            "session-0061:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h1",
+          "time_to_first_token_seconds": 2.8118641250184737
+        },
+        {
+          "active_prompt_tokens": 491,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 0.5,
+          "evidence_recall_all": false,
+          "evidence_session_ids": [
+            "session-0005",
+            "session-0007"
+          ],
+          "evidence_turn_fraction": 0.5,
+          "evidence_turn_ids": [
+            "session-0005:0",
+            "session-0007:0"
+          ],
+          "evidence_turn_recall_all": false,
+          "example_id": "ruler-variable-h1-0002",
+          "latency_seconds": 3.801412834029179,
+          "logical_tokens": 2274,
+          "page_faults": 8,
+          "peak_memory_bytes": 5096605736,
+          "prediction": "[document]\n[Session session-0005; date: 2025-01-06]\nDOCUMENT: VAR BMCEJ = 80863",
+          "prefill_tokens": 491,
+          "quality_score": 0.5,
+          "question": "Find every variable assigned the value 80863 through the assignment chains. Return only the variable names.",
+          "references": [
+            "BMCEJ",
+            "BOPBV"
+          ],
+          "resident_page_tokens": 422,
+          "selected_session_ids": [
+            "session-0005",
+            "session-0030",
+            "session-0034",
+            "session-0036",
+            "session-0040",
+            "session-0046",
+            "session-0048",
+            "session-0052",
+            "session-0054",
+            "session-0058",
+            "session-0060"
+          ],
+          "selected_turn_ids": [
+            "session-0005:0",
+            "session-0030:0",
+            "session-0034:0",
+            "session-0036:0",
+            "session-0040:0",
+            "session-0046:0",
+            "session-0048:0",
+            "session-0052:0",
+            "session-0054:0",
+            "session-0058:0",
+            "session-0060:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h1",
+          "time_to_first_token_seconds": 2.789936166955158
+        },
+        {
+          "active_prompt_tokens": 491,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 0.3333333333333333,
+          "evidence_recall_all": false,
+          "evidence_session_ids": [
+            "session-0007",
+            "session-0011",
+            "session-0030"
+          ],
+          "evidence_turn_fraction": 0.3333333333333333,
+          "evidence_turn_ids": [
+            "session-0007:0",
+            "session-0011:0",
+            "session-0030:0"
+          ],
+          "evidence_turn_recall_all": false,
+          "example_id": "ruler-variable-h2-0000",
+          "latency_seconds": 2.9320475420099683,
+          "logical_tokens": 2263,
+          "page_faults": 8,
+          "peak_memory_bytes": 5096605736,
+          "prediction": "VAR OJSCP",
+          "prefill_tokens": 491,
+          "quality_score": 0.3333333333333333,
+          "question": "Find every variable assigned the value 13330 through the assignment chains. Return only the variable names.",
+          "references": [
+            "OJSCP",
+            "MQQGO",
+            "DAINY"
+          ],
+          "resident_page_tokens": 422,
+          "selected_session_ids": [
+            "session-0007",
+            "session-0026",
+            "session-0038",
+            "session-0042",
+            "session-0044",
+            "session-0048",
+            "session-0050",
+            "session-0054",
+            "session-0056",
+            "session-0060",
+            "session-0062"
+          ],
+          "selected_turn_ids": [
+            "session-0007:0",
+            "session-0026:0",
+            "session-0038:0",
+            "session-0042:0",
+            "session-0044:0",
+            "session-0048:0",
+            "session-0050:0",
+            "session-0054:0",
+            "session-0056:0",
+            "session-0060:0",
+            "session-0062:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h2",
+          "time_to_first_token_seconds": 2.789090499980375
+        },
+        {
+          "active_prompt_tokens": 491,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 0.3333333333333333,
+          "evidence_recall_all": false,
+          "evidence_session_ids": [
+            "session-0018",
+            "session-0022",
+            "session-0045"
+          ],
+          "evidence_turn_fraction": 0.3333333333333333,
+          "evidence_turn_ids": [
+            "session-0018:0",
+            "session-0022:0",
+            "session-0045:0"
+          ],
+          "evidence_turn_recall_all": false,
+          "example_id": "ruler-variable-h2-0001",
+          "latency_seconds": 2.8761194580001757,
+          "logical_tokens": 2260,
+          "page_faults": 9,
+          "peak_memory_bytes": 5096605736,
+          "prediction": "VAR EHAGZ",
+          "prefill_tokens": 491,
+          "quality_score": 0.3333333333333333,
+          "question": "Find every variable assigned the value 66340 through the assignment chains. Return only the variable names.",
+          "references": [
+            "EHAGZ",
+            "ZIIWB",
+            "YHQFT"
+          ],
+          "resident_page_tokens": 422,
+          "selected_session_ids": [
+            "session-0018",
+            "session-0031",
+            "session-0035",
+            "session-0037",
+            "session-0041",
+            "session-0043",
+            "session-0047",
+            "session-0049",
+            "session-0053",
+            "session-0055",
+            "session-0061"
+          ],
+          "selected_turn_ids": [
+            "session-0018:0",
+            "session-0031:0",
+            "session-0035:0",
+            "session-0037:0",
+            "session-0041:0",
+            "session-0043:0",
+            "session-0047:0",
+            "session-0049:0",
+            "session-0053:0",
+            "session-0055:0",
+            "session-0061:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h2",
+          "time_to_first_token_seconds": 2.7499536669347435
+        },
+        {
+          "active_prompt_tokens": 491,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 0.3333333333333333,
+          "evidence_recall_all": false,
+          "evidence_session_ids": [
+            "session-0003",
+            "session-0012",
+            "session-0019"
+          ],
+          "evidence_turn_fraction": 0.3333333333333333,
+          "evidence_turn_ids": [
+            "session-0003:0",
+            "session-0012:0",
+            "session-0019:0"
+          ],
+          "evidence_turn_recall_all": false,
+          "example_id": "ruler-variable-h2-0002",
+          "latency_seconds": 3.0767753749969415,
+          "logical_tokens": 2263,
+          "page_faults": 9,
+          "peak_memory_bytes": 5096605736,
+          "prediction": "VAR NDZNM",
+          "prefill_tokens": 491,
+          "quality_score": 0.3333333333333333,
+          "question": "Find every variable assigned the value 22156 through the assignment chains. Return only the variable names.",
+          "references": [
+            "NDZNM",
+            "BVXCL",
+            "NFKYP"
+          ],
+          "resident_page_tokens": 422,
+          "selected_session_ids": [
+            "session-0003",
+            "session-0028",
+            "session-0034",
+            "session-0036",
+            "session-0040",
+            "session-0042",
+            "session-0046",
+            "session-0048",
+            "session-0052",
+            "session-0058",
+            "session-0060"
+          ],
+          "selected_turn_ids": [
+            "session-0003:0",
+            "session-0028:0",
+            "session-0034:0",
+            "session-0036:0",
+            "session-0040:0",
+            "session-0042:0",
+            "session-0046:0",
+            "session-0048:0",
+            "session-0052:0",
+            "session-0058:0",
+            "session-0060:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h2",
+          "time_to_first_token_seconds": 2.9181767079862766
+        },
+        {
+          "active_prompt_tokens": 491,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 0.2,
+          "evidence_recall_all": false,
+          "evidence_session_ids": [
+            "session-0002",
+            "session-0027",
+            "session-0029",
+            "session-0032",
+            "session-0037"
+          ],
+          "evidence_turn_fraction": 0.2,
+          "evidence_turn_ids": [
+            "session-0002:0",
+            "session-0027:0",
+            "session-0029:0",
+            "session-0032:0",
+            "session-0037:0"
+          ],
+          "evidence_turn_recall_all": false,
+          "example_id": "ruler-variable-h4-0000",
+          "latency_seconds": 3.0048055420047604,
+          "logical_tokens": 2232,
+          "page_faults": 8,
+          "peak_memory_bytes": 5096605736,
+          "prediction": "VAR VPVVW",
+          "prefill_tokens": 491,
+          "quality_score": 0.2,
+          "question": "Find every variable assigned the value 85039 through the assignment chains. Return only the variable names.",
+          "references": [
+            "VPVVW",
+            "LDWKC",
+            "YIIPX",
+            "VLTVP",
+            "INAMR"
+          ],
+          "resident_page_tokens": 422,
+          "selected_session_ids": [
+            "session-0002",
+            "session-0030",
+            "session-0036",
+            "session-0038",
+            "session-0042",
+            "session-0044",
+            "session-0048",
+            "session-0050",
+            "session-0056",
+            "session-0060",
+            "session-0062"
+          ],
+          "selected_turn_ids": [
+            "session-0002:0",
+            "session-0030:0",
+            "session-0036:0",
+            "session-0038:0",
+            "session-0042:0",
+            "session-0044:0",
+            "session-0048:0",
+            "session-0050:0",
+            "session-0056:0",
+            "session-0060:0",
+            "session-0062:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h4",
+          "time_to_first_token_seconds": 2.843271458928939
+        },
+        {
+          "active_prompt_tokens": 491,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 0.2,
+          "evidence_recall_all": false,
+          "evidence_session_ids": [
+            "session-0007",
+            "session-0018",
+            "session-0023",
+            "session-0029",
+            "session-0033"
+          ],
+          "evidence_turn_fraction": 0.2,
+          "evidence_turn_ids": [
+            "session-0007:0",
+            "session-0018:0",
+            "session-0023:0",
+            "session-0029:0",
+            "session-0033:0"
+          ],
+          "evidence_turn_recall_all": false,
+          "example_id": "ruler-variable-h4-0001",
+          "latency_seconds": 3.323296166025102,
+          "logical_tokens": 2230,
+          "page_faults": 8,
+          "peak_memory_bytes": 5096605736,
+          "prediction": "VAR VGHMU = 51642",
+          "prefill_tokens": 491,
+          "quality_score": 0.2,
+          "question": "Find every variable assigned the value 51642 through the assignment chains. Return only the variable names.",
+          "references": [
+            "VGHMU",
+            "WWAZA",
+            "JKOJA",
+            "QFYRR",
+            "OAIRX"
+          ],
+          "resident_page_tokens": 422,
+          "selected_session_ids": [
+            "session-0007",
+            "session-0025",
+            "session-0031",
+            "session-0035",
+            "session-0037",
+            "session-0047",
+            "session-0049",
+            "session-0053",
+            "session-0055",
+            "session-0059",
+            "session-0061"
+          ],
+          "selected_turn_ids": [
+            "session-0007:0",
+            "session-0025:0",
+            "session-0031:0",
+            "session-0035:0",
+            "session-0037:0",
+            "session-0047:0",
+            "session-0049:0",
+            "session-0053:0",
+            "session-0055:0",
+            "session-0059:0",
+            "session-0061:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h4",
+          "time_to_first_token_seconds": 2.9364357499871403
+        },
+        {
+          "active_prompt_tokens": 491,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 0.2,
+          "evidence_recall_all": false,
+          "evidence_session_ids": [
+            "session-0001",
+            "session-0004",
+            "session-0008",
+            "session-0023",
+            "session-0026"
+          ],
+          "evidence_turn_fraction": 0.2,
+          "evidence_turn_ids": [
+            "session-0001:0",
+            "session-0004:0",
+            "session-0008:0",
+            "session-0023:0",
+            "session-0026:0"
+          ],
+          "evidence_turn_recall_all": false,
+          "example_id": "ruler-variable-h4-0002",
+          "latency_seconds": 3.922185834031552,
+          "logical_tokens": 2231,
+          "page_faults": 8,
+          "peak_memory_bytes": 5096605736,
+          "prediction": "[document]\n[Session session-0001; date: 2025-01-02]\nDOCUMENT: VAR MQZTR = 10888",
+          "prefill_tokens": 491,
+          "quality_score": 0.2,
+          "question": "Find every variable assigned the value 10888 through the assignment chains. Return only the variable names.",
+          "references": [
+            "MQZTR",
+            "JZGLO",
+            "GEQXY",
+            "HBNOZ",
+            "KUPXG"
+          ],
+          "resident_page_tokens": 422,
+          "selected_session_ids": [
+            "session-0001",
+            "session-0030",
+            "session-0034",
+            "session-0040",
+            "session-0042",
+            "session-0046",
+            "session-0048",
+            "session-0052",
+            "session-0054",
+            "session-0058",
+            "session-0060"
+          ],
+          "selected_turn_ids": [
+            "session-0001:0",
+            "session-0030:0",
+            "session-0034:0",
+            "session-0040:0",
+            "session-0042:0",
+            "session-0046:0",
+            "session-0048:0",
+            "session-0052:0",
+            "session-0054:0",
+            "session-0058:0",
+            "session-0060:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h4",
+          "time_to_first_token_seconds": 2.9321511670132168
+        },
+        {
+          "active_prompt_tokens": 491,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 0.14285714285714285,
+          "evidence_recall_all": false,
+          "evidence_session_ids": [
+            "session-0007",
+            "session-0009",
+            "session-0012",
+            "session-0015",
+            "session-0018",
+            "session-0020",
+            "session-0030"
+          ],
+          "evidence_turn_fraction": 0.14285714285714285,
+          "evidence_turn_ids": [
+            "session-0007:0",
+            "session-0009:0",
+            "session-0012:0",
+            "session-0015:0",
+            "session-0018:0",
+            "session-0020:0",
+            "session-0030:0"
+          ],
+          "evidence_turn_recall_all": false,
+          "example_id": "ruler-variable-h6-0000",
+          "latency_seconds": 3.8037862079800107,
+          "logical_tokens": 2205,
+          "page_faults": 9,
+          "peak_memory_bytes": 5096605736,
+          "prediction": "[document]\n[Session session-0007; date: 2025-01-08]\nVAR UVQAI = 23086",
+          "prefill_tokens": 491,
+          "quality_score": 0.14285714285714285,
+          "question": "Find every variable assigned the value 23086 through the assignment chains. Return only the variable names.",
+          "references": [
+            "UVQAI",
+            "APFZG",
+            "QMFKK",
+            "DCRYI",
+            "RPGHG",
+            "CCGWR",
+            "OTWRC"
+          ],
+          "resident_page_tokens": 422,
+          "selected_session_ids": [
+            "session-0007",
+            "session-0024",
+            "session-0026",
+            "session-0036",
+            "session-0038",
+            "session-0042",
+            "session-0044",
+            "session-0048",
+            "session-0050",
+            "session-0056",
+            "session-0062"
+          ],
+          "selected_turn_ids": [
+            "session-0007:0",
+            "session-0024:0",
+            "session-0026:0",
+            "session-0036:0",
+            "session-0038:0",
+            "session-0042:0",
+            "session-0044:0",
+            "session-0048:0",
+            "session-0050:0",
+            "session-0056:0",
+            "session-0062:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h6",
+          "time_to_first_token_seconds": 2.86160129099153
+        },
+        {
+          "active_prompt_tokens": 491,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 0.14285714285714285,
+          "evidence_recall_all": false,
+          "evidence_session_ids": [
+            "session-0000",
+            "session-0002",
+            "session-0003",
+            "session-0007",
+            "session-0016",
+            "session-0022",
+            "session-0027"
+          ],
+          "evidence_turn_fraction": 0.14285714285714285,
+          "evidence_turn_ids": [
+            "session-0000:0",
+            "session-0002:0",
+            "session-0003:0",
+            "session-0007:0",
+            "session-0016:0",
+            "session-0022:0",
+            "session-0027:0"
+          ],
+          "evidence_turn_recall_all": false,
+          "example_id": "ruler-variable-h6-0001",
+          "latency_seconds": 3.31173791596666,
+          "logical_tokens": 2208,
+          "page_faults": 9,
+          "peak_memory_bytes": 5096605736,
+          "prediction": "VAR QSWPB = 61151",
+          "prefill_tokens": 491,
+          "quality_score": 0.14285714285714285,
+          "question": "Find every variable assigned the value 61151 through the assignment chains. Return only the variable names.",
+          "references": [
+            "QSWPB",
+            "UPWUD",
+            "EJQCA",
+            "PLYNS",
+            "ABZPE",
+            "YYAWA",
+            "HCVOD"
+          ],
+          "resident_page_tokens": 422,
+          "selected_session_ids": [
+            "session-0000",
+            "session-0023",
+            "session-0025",
+            "session-0029",
+            "session-0035",
+            "session-0037",
+            "session-0041",
+            "session-0043",
+            "session-0053",
+            "session-0055",
+            "session-0059"
+          ],
+          "selected_turn_ids": [
+            "session-0000:0",
+            "session-0023:0",
+            "session-0025:0",
+            "session-0029:0",
+            "session-0035:0",
+            "session-0037:0",
+            "session-0041:0",
+            "session-0043:0",
+            "session-0053:0",
+            "session-0055:0",
+            "session-0059:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h6",
+          "time_to_first_token_seconds": 3.004181624914054
+        },
+        {
+          "active_prompt_tokens": 491,
+          "cache_hit_tokens": 0,
+          "evidence_fraction": 0.14285714285714285,
+          "evidence_recall_all": false,
+          "evidence_session_ids": [
+            "session-0000",
+            "session-0001",
+            "session-0002",
+            "session-0004",
+            "session-0005",
+            "session-0006",
+            "session-0009"
+          ],
+          "evidence_turn_fraction": 0.14285714285714285,
+          "evidence_turn_ids": [
+            "session-0000:0",
+            "session-0001:0",
+            "session-0002:0",
+            "session-0004:0",
+            "session-0005:0",
+            "session-0006:0",
+            "session-0009:0"
+          ],
+          "evidence_turn_recall_all": false,
+          "example_id": "ruler-variable-h6-0002",
+          "latency_seconds": 3.1888446250231937,
+          "logical_tokens": 2203,
+          "page_faults": 8,
+          "peak_memory_bytes": 5096605736,
+          "prediction": "VAR GVCYN",
+          "prefill_tokens": 491,
+          "quality_score": 0.14285714285714285,
+          "question": "Find every variable assigned the value 95914 through the assignment chains. Return only the variable names.",
+          "references": [
+            "GVCYN",
+            "FDVMJ",
+            "OPRWY",
+            "MGUNI",
+            "JCQKK",
+            "GYILY",
+            "XVPXY"
+          ],
+          "resident_page_tokens": 422,
+          "selected_session_ids": [
+            "session-0000",
+            "session-0030",
+            "session-0034",
+            "session-0036",
+            "session-0040",
+            "session-0046",
+            "session-0048",
+            "session-0052",
+            "session-0054",
+            "session-0058",
+            "session-0060"
+          ],
+          "selected_turn_ids": [
+            "session-0000:0",
+            "session-0030:0",
+            "session-0034:0",
+            "session-0036:0",
+            "session-0040:0",
+            "session-0046:0",
+            "session-0048:0",
+            "session-0052:0",
+            "session-0054:0",
+            "session-0058:0",
+            "session-0060:0"
+          ],
+          "suite": "ruler-compatible",
+          "task": "variable_tracking_h6",
+          "time_to_first_token_seconds": 3.0343049579532817
+        }
+      ],
+      "logical_to_active_ratio": 4.569927493624244,
+      "mean_active_prompt_tokens": 491.0,
+      "mean_evidence_fraction": 0.29404761904761906,
+      "mean_evidence_turn_fraction": 0.29404761904761906,
+      "mean_latency_seconds": 3.3380007325904444,
+      "mean_prefill_tokens": 491.0,
+      "peak_memory_bytes": 5098162220,
+      "quality_score": 0.29404761904761906,
+      "tasks": {
+        "variable_tracking_h1": {
+          "evidence_recall_all": 0.0,
+          "examples": 3,
+          "mean_active_prompt_tokens": 491.0,
+          "mean_latency_seconds": 3.538803375015656,
+          "quality_score": 0.5
+        },
+        "variable_tracking_h2": {
+          "evidence_recall_all": 0.0,
+          "examples": 3,
+          "mean_active_prompt_tokens": 491.0,
+          "mean_latency_seconds": 2.9616474583356953,
+          "quality_score": 0.3333333333333333
+        },
+        "variable_tracking_h4": {
+          "evidence_recall_all": 0.0,
+          "examples": 3,
+          "mean_active_prompt_tokens": 491.0,
+          "mean_latency_seconds": 3.4167625140204714,
+          "quality_score": 0.20000000000000004
+        },
+        "variable_tracking_h6": {
+          "evidence_recall_all": 0.0,
+          "examples": 3,
+          "mean_active_prompt_tokens": 491.0,
+          "mean_latency_seconds": 3.434789582989955,
+          "quality_score": 0.14285714285714285
+        }
+      }
+    }
+  },
+  "policy_execution_orders": [
+    {
+      "example_id": "ruler-variable-h1-0000",
+      "policies": [
+        "lexical-graph-v1",
+        "retrieval-only",
+        "oracle-evidence",
+        "graph-working-set-v2"
+      ]
+    },
+    {
+      "example_id": "ruler-variable-h1-0001",
+      "policies": [
+        "retrieval-only",
+        "oracle-evidence",
+        "graph-working-set-v2",
+        "lexical-graph-v1"
+      ]
+    },
+    {
+      "example_id": "ruler-variable-h1-0002",
+      "policies": [
+        "oracle-evidence",
+        "graph-working-set-v2",
+        "lexical-graph-v1",
+        "retrieval-only"
+      ]
+    },
+    {
+      "example_id": "ruler-variable-h2-0000",
+      "policies": [
+        "graph-working-set-v2",
+        "lexical-graph-v1",
+        "retrieval-only",
+        "oracle-evidence"
+      ]
+    },
+    {
+      "example_id": "ruler-variable-h2-0001",
+      "policies": [
+        "lexical-graph-v1",
+        "retrieval-only",
+        "oracle-evidence",
+        "graph-working-set-v2"
+      ]
+    },
+    {
+      "example_id": "ruler-variable-h2-0002",
+      "policies": [
+        "retrieval-only",
+        "oracle-evidence",
+        "graph-working-set-v2",
+        "lexical-graph-v1"
+      ]
+    },
+    {
+      "example_id": "ruler-variable-h4-0000",
+      "policies": [
+        "oracle-evidence",
+        "graph-working-set-v2",
+        "lexical-graph-v1",
+        "retrieval-only"
+      ]
+    },
+    {
+      "example_id": "ruler-variable-h4-0001",
+      "policies": [
+        "graph-working-set-v2",
+        "lexical-graph-v1",
+        "retrieval-only",
+        "oracle-evidence"
+      ]
+    },
+    {
+      "example_id": "ruler-variable-h4-0002",
+      "policies": [
+        "lexical-graph-v1",
+        "retrieval-only",
+        "oracle-evidence",
+        "graph-working-set-v2"
+      ]
+    },
+    {
+      "example_id": "ruler-variable-h6-0000",
+      "policies": [
+        "retrieval-only",
+        "oracle-evidence",
+        "graph-working-set-v2",
+        "lexical-graph-v1"
+      ]
+    },
+    {
+      "example_id": "ruler-variable-h6-0001",
+      "policies": [
+        "oracle-evidence",
+        "graph-working-set-v2",
+        "lexical-graph-v1",
+        "retrieval-only"
+      ]
+    },
+    {
+      "example_id": "ruler-variable-h6-0002",
+      "policies": [
+        "graph-working-set-v2",
+        "lexical-graph-v1",
+        "retrieval-only",
+        "oracle-evidence"
+      ]
+    }
+  ],
+  "policy_specs": [
+    {
+      "configuration": {},
+      "implementation": "RetrievalOnlyPolicy",
+      "name": "retrieval-only",
+      "oracle_evidence": false
+    },
+    {
+      "configuration": {
+        "max_hops": 6,
+        "max_term_document_frequency": 3,
+        "min_graph_score": 0.25,
+        "seed_pages": 3,
+        "type": "bounded-rare-term-expansion-v1"
+      },
+      "implementation": "GraphExpansionPolicy",
+      "name": "lexical-graph-v1",
+      "oracle_evidence": false
+    },
+    {
+      "configuration": {
+        "hop_decay": 0.9,
+        "max_expanded_pages": 32,
+        "max_hops": 6,
+        "max_term_document_frequency": 32,
+        "min_seed_score_ratio": 0.5,
+        "min_unambiguous_path_score": 0.25,
+        "seed_pages": 8,
+        "type": "best-first-connected-graph-v2"
+      },
+      "implementation": "GraphWorkingSetPolicy",
+      "name": "graph-working-set-v2",
+      "oracle_evidence": false
+    },
+    {
+      "configuration": {},
+      "implementation": "OracleEvidencePolicy",
+      "name": "oracle-evidence",
+      "oracle_evidence": true
+    }
+  ],
+  "provenance": {
+    "engine": {
+      "chat_template_digest": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+      "model_config_digest": "45f125ba36e9f9958e3b7e36292a3a2e3897c9fcdcb585bd9d5c232e9af66866",
+      "model_id": "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+      "model_revision": "241a666dad6cb93c8ff213d39a7f34a36bf26db4",
+      "model_weights_digest": "5890555cfb30760c2b1cf941adfdd71e7e33a5a29c0f79ac76887ad27fd5990c",
+      "quantization": {
+        "bits": 4,
+        "group_size": 64
+      },
+      "runtime_versions": {
+        "mlx": "0.32.0",
+        "mlx-lm": "0.31.3"
+      },
+      "sampler": {
+        "temperature": 0.0,
+        "type": "greedy-argmax"
+      },
+      "tokenizer_digest": "f82a348cb5e9e0f9d36dc853b751663867b464313299060f044330dcc3f95012"
+    },
+    "machine": "arm64",
+    "physical_memory_bytes": 34359738368,
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.4"
+  },
+  "retrieval_recall_all_at_k": 0.0,
+  "schema_version": 2,
+  "scorer": "ruler-string-match-all",
+  "tasks": [
+    "variable_tracking_h1",
+    "variable_tracking_h2",
+    "variable_tracking_h4",
+    "variable_tracking_h6"
+  ],
+  "timestamp": 1786924538.1849768,
+  "warmup_seconds": 0.66177195799537
+}

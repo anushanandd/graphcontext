@@ -1,0 +1,8350 @@
+{
+  "duration_seconds": 0.06238479202147573,
+  "limitations": "isolates working-set selection; it does not measure downstream model reasoning",
+  "method": "deterministic policy-level characterization with fixed 16-token pages and controlled retrieval seeds",
+  "policy_configuration": {
+    "adaptive-v0": {
+      "type": "AdaptiveWorkingSetPolicy"
+    },
+    "graph-h1": {
+      "max_hops": 1,
+      "max_term_document_frequency": 3,
+      "min_graph_score": 0.25,
+      "seed_pages": 3,
+      "type": "bounded-rare-term-expansion-v1"
+    },
+    "graph-h2": {
+      "max_hops": 2,
+      "max_term_document_frequency": 3,
+      "min_graph_score": 0.25,
+      "seed_pages": 3,
+      "type": "bounded-rare-term-expansion-v1"
+    },
+    "graph-h4": {
+      "max_hops": 4,
+      "max_term_document_frequency": 3,
+      "min_graph_score": 0.25,
+      "seed_pages": 3,
+      "type": "bounded-rare-term-expansion-v1"
+    },
+    "graph-h8": {
+      "max_hops": 8,
+      "max_term_document_frequency": 3,
+      "min_graph_score": 0.25,
+      "seed_pages": 3,
+      "type": "bounded-rare-term-expansion-v1"
+    },
+    "graph-working-set-v2": {
+      "hop_decay": 0.9,
+      "max_expanded_pages": 32,
+      "max_hops": 8,
+      "max_term_document_frequency": 32,
+      "min_seed_score_ratio": 0.5,
+      "min_unambiguous_path_score": 0.25,
+      "seed_pages": 8,
+      "type": "best-first-connected-graph-v2"
+    }
+  },
+  "row_count": 264,
+  "rows": [
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "clean-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pages": 2,
+        "edges": 1
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 2,
+      "scenario": "clean-chain-h1-b2",
+      "selected": [
+        0,
+        9
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pages": 2,
+        "edges": 1
+      },
+      "policy": "graph-h1",
+      "resident_pages": 2,
+      "scenario": "clean-chain-h1-b2",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pages": 2,
+        "edges": 1
+      },
+      "policy": "graph-h2",
+      "resident_pages": 2,
+      "scenario": "clean-chain-h1-b2",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pages": 2,
+        "edges": 1
+      },
+      "policy": "graph-h4",
+      "resident_pages": 2,
+      "scenario": "clean-chain-h1-b2",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pages": 2,
+        "edges": 1
+      },
+      "policy": "graph-h8",
+      "resident_pages": 2,
+      "scenario": "clean-chain-h1-b2",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pages": 2,
+        "edges": 1
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 2,
+      "scenario": "clean-chain-h1-b2",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 3,
+      "evidence_recall": 0.3333333333333333,
+      "expansion_target_recall": 0.0,
+      "family": "clean-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pages": 3,
+        "edges": 2
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 3,
+      "scenario": "clean-chain-h2-b3",
+      "selected": [
+        0,
+        9,
+        10
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 3,
+      "evidence_recall": 0.6666666666666666,
+      "expansion_target_recall": 0.5,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pages": 3,
+        "edges": 2
+      },
+      "policy": "graph-h1",
+      "resident_pages": 3,
+      "scenario": "clean-chain-h2-b3",
+      "selected": [
+        0,
+        1,
+        10
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 3,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "budget_pages": 3,
+        "edges": 2
+      },
+      "policy": "graph-h2",
+      "resident_pages": 3,
+      "scenario": "clean-chain-h2-b3",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 3,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "budget_pages": 3,
+        "edges": 2
+      },
+      "policy": "graph-h4",
+      "resident_pages": 3,
+      "scenario": "clean-chain-h2-b3",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 3,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "budget_pages": 3,
+        "edges": 2
+      },
+      "policy": "graph-h8",
+      "resident_pages": 3,
+      "scenario": "clean-chain-h2-b3",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 3,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "budget_pages": 3,
+        "edges": 2
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 3,
+      "scenario": "clean-chain-h2-b3",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.2,
+      "expansion_target_recall": 0.0,
+      "family": "clean-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pages": 5,
+        "edges": 4
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 5,
+      "scenario": "clean-chain-h4-b5",
+      "selected": [
+        0,
+        9,
+        10,
+        11,
+        12
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.25,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pages": 5,
+        "edges": 4
+      },
+      "policy": "graph-h1",
+      "resident_pages": 5,
+      "scenario": "clean-chain-h4-b5",
+      "selected": [
+        0,
+        1,
+        10,
+        11,
+        12
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.5,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "budget_pages": 5,
+        "edges": 4
+      },
+      "policy": "graph-h2",
+      "resident_pages": 5,
+      "scenario": "clean-chain-h4-b5",
+      "selected": [
+        0,
+        1,
+        2,
+        11,
+        12
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "metadata": {
+        "budget_pages": 5,
+        "edges": 4
+      },
+      "policy": "graph-h4",
+      "resident_pages": 5,
+      "scenario": "clean-chain-h4-b5",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "metadata": {
+        "budget_pages": 5,
+        "edges": 4
+      },
+      "policy": "graph-h8",
+      "resident_pages": 5,
+      "scenario": "clean-chain-h4-b5",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "metadata": {
+        "budget_pages": 5,
+        "edges": 4
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 5,
+      "scenario": "clean-chain-h4-b5",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.14285714285714285,
+      "expansion_target_recall": 0.0,
+      "family": "clean-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pages": 7,
+        "edges": 6
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 7,
+      "scenario": "clean-chain-h6-b7",
+      "selected": [
+        0,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.2857142857142857,
+      "expansion_target_recall": 0.16666666666666666,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pages": 7,
+        "edges": 6
+      },
+      "policy": "graph-h1",
+      "resident_pages": 7,
+      "scenario": "clean-chain-h6-b7",
+      "selected": [
+        0,
+        1,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.42857142857142855,
+      "expansion_target_recall": 0.3333333333333333,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "budget_pages": 7,
+        "edges": 6
+      },
+      "policy": "graph-h2",
+      "resident_pages": 7,
+      "scenario": "clean-chain-h6-b7",
+      "selected": [
+        0,
+        1,
+        2,
+        11,
+        12,
+        13,
+        14
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.7142857142857143,
+      "expansion_target_recall": 0.6666666666666666,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "metadata": {
+        "budget_pages": 7,
+        "edges": 6
+      },
+      "policy": "graph-h4",
+      "resident_pages": 7,
+      "scenario": "clean-chain-h6-b7",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        13,
+        14
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "metadata": {
+        "budget_pages": 7,
+        "edges": 6
+      },
+      "policy": "graph-h8",
+      "resident_pages": 7,
+      "scenario": "clean-chain-h6-b7",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "metadata": {
+        "budget_pages": 7,
+        "edges": 6
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 7,
+      "scenario": "clean-chain-h6-b7",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 9,
+      "evidence_recall": 0.1111111111111111,
+      "expansion_target_recall": 0.0,
+      "family": "clean-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pages": 9,
+        "edges": 8
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 9,
+      "scenario": "clean-chain-h8-b9",
+      "selected": [
+        0,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 9,
+      "evidence_recall": 0.2222222222222222,
+      "expansion_target_recall": 0.125,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pages": 9,
+        "edges": 8
+      },
+      "policy": "graph-h1",
+      "resident_pages": 9,
+      "scenario": "clean-chain-h8-b9",
+      "selected": [
+        0,
+        1,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 9,
+      "evidence_recall": 0.3333333333333333,
+      "expansion_target_recall": 0.25,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "budget_pages": 9,
+        "edges": 8
+      },
+      "policy": "graph-h2",
+      "resident_pages": 9,
+      "scenario": "clean-chain-h8-b9",
+      "selected": [
+        0,
+        1,
+        2,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 9,
+      "evidence_recall": 0.5555555555555556,
+      "expansion_target_recall": 0.5,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "metadata": {
+        "budget_pages": 9,
+        "edges": 8
+      },
+      "policy": "graph-h4",
+      "resident_pages": 9,
+      "scenario": "clean-chain-h8-b9",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        13,
+        14,
+        15,
+        16
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 9,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "metadata": {
+        "budget_pages": 9,
+        "edges": 8
+      },
+      "policy": "graph-h8",
+      "resident_pages": 9,
+      "scenario": "clean-chain-h8-b9",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 9,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "metadata": {
+        "budget_pages": 9,
+        "edges": 8
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 9,
+      "scenario": "clean-chain-h8-b9",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.2,
+      "expansion_target_recall": 0.0,
+      "family": "clean-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pages": 1,
+        "edges": 4
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 1,
+      "scenario": "clean-chain-h4-b1",
+      "selected": [
+        0
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.2,
+      "expansion_target_recall": 0.0,
+      "family": "clean-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pages": 1,
+        "edges": 4
+      },
+      "policy": "graph-h1",
+      "resident_pages": 1,
+      "scenario": "clean-chain-h4-b1",
+      "selected": [
+        0
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.2,
+      "expansion_target_recall": 0.0,
+      "family": "clean-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pages": 1,
+        "edges": 4
+      },
+      "policy": "graph-h2",
+      "resident_pages": 1,
+      "scenario": "clean-chain-h4-b1",
+      "selected": [
+        0
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.2,
+      "expansion_target_recall": 0.0,
+      "family": "clean-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pages": 1,
+        "edges": 4
+      },
+      "policy": "graph-h4",
+      "resident_pages": 1,
+      "scenario": "clean-chain-h4-b1",
+      "selected": [
+        0
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.2,
+      "expansion_target_recall": 0.0,
+      "family": "clean-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pages": 1,
+        "edges": 4
+      },
+      "policy": "graph-h8",
+      "resident_pages": 1,
+      "scenario": "clean-chain-h4-b1",
+      "selected": [
+        0
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.2,
+      "expansion_target_recall": 0.0,
+      "family": "clean-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pages": 1,
+        "edges": 4
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 1,
+      "scenario": "clean-chain-h4-b1",
+      "selected": [
+        0
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.2,
+      "expansion_target_recall": 0.0,
+      "family": "clean-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pages": 2,
+        "edges": 4
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 2,
+      "scenario": "clean-chain-h4-b2",
+      "selected": [
+        0,
+        12
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.25,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pages": 2,
+        "edges": 4
+      },
+      "policy": "graph-h1",
+      "resident_pages": 2,
+      "scenario": "clean-chain-h4-b2",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.25,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pages": 2,
+        "edges": 4
+      },
+      "policy": "graph-h2",
+      "resident_pages": 2,
+      "scenario": "clean-chain-h4-b2",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.25,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pages": 2,
+        "edges": 4
+      },
+      "policy": "graph-h4",
+      "resident_pages": 2,
+      "scenario": "clean-chain-h4-b2",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.25,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pages": 2,
+        "edges": 4
+      },
+      "policy": "graph-h8",
+      "resident_pages": 2,
+      "scenario": "clean-chain-h4-b2",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.25,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pages": 2,
+        "edges": 4
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 2,
+      "scenario": "clean-chain-h4-b2",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.2,
+      "expansion_target_recall": 0.0,
+      "family": "clean-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pages": 3,
+        "edges": 4
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 3,
+      "scenario": "clean-chain-h4-b3",
+      "selected": [
+        0,
+        11,
+        12
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.25,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pages": 3,
+        "edges": 4
+      },
+      "policy": "graph-h1",
+      "resident_pages": 3,
+      "scenario": "clean-chain-h4-b3",
+      "selected": [
+        0,
+        1,
+        12
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.5,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "budget_pages": 3,
+        "edges": 4
+      },
+      "policy": "graph-h2",
+      "resident_pages": 3,
+      "scenario": "clean-chain-h4-b3",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.5,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "budget_pages": 3,
+        "edges": 4
+      },
+      "policy": "graph-h4",
+      "resident_pages": 3,
+      "scenario": "clean-chain-h4-b3",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.5,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "budget_pages": 3,
+        "edges": 4
+      },
+      "policy": "graph-h8",
+      "resident_pages": 3,
+      "scenario": "clean-chain-h4-b3",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.5,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "budget_pages": 3,
+        "edges": 4
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 3,
+      "scenario": "clean-chain-h4-b3",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.2,
+      "expansion_target_recall": 0.0,
+      "family": "clean-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pages": 4,
+        "edges": 4
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 4,
+      "scenario": "clean-chain-h4-b4",
+      "selected": [
+        0,
+        10,
+        11,
+        12
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.25,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pages": 4,
+        "edges": 4
+      },
+      "policy": "graph-h1",
+      "resident_pages": 4,
+      "scenario": "clean-chain-h4-b4",
+      "selected": [
+        0,
+        1,
+        11,
+        12
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.5,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "budget_pages": 4,
+        "edges": 4
+      },
+      "policy": "graph-h2",
+      "resident_pages": 4,
+      "scenario": "clean-chain-h4-b4",
+      "selected": [
+        0,
+        1,
+        2,
+        12
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.8,
+      "expansion_target_recall": 0.75,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3
+      ],
+      "metadata": {
+        "budget_pages": 4,
+        "edges": 4
+      },
+      "policy": "graph-h4",
+      "resident_pages": 4,
+      "scenario": "clean-chain-h4-b4",
+      "selected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.8,
+      "expansion_target_recall": 0.75,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3
+      ],
+      "metadata": {
+        "budget_pages": 4,
+        "edges": 4
+      },
+      "policy": "graph-h8",
+      "resident_pages": 4,
+      "scenario": "clean-chain-h4-b4",
+      "selected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.8,
+      "expansion_target_recall": 0.75,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3
+      ],
+      "metadata": {
+        "budget_pages": 4,
+        "edges": 4
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 4,
+      "scenario": "clean-chain-h4-b4",
+      "selected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.2,
+      "expansion_target_recall": 0.0,
+      "family": "clean-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pages": 5,
+        "edges": 4
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 5,
+      "scenario": "clean-chain-h4-b5",
+      "selected": [
+        0,
+        9,
+        10,
+        11,
+        12
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.25,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pages": 5,
+        "edges": 4
+      },
+      "policy": "graph-h1",
+      "resident_pages": 5,
+      "scenario": "clean-chain-h4-b5",
+      "selected": [
+        0,
+        1,
+        10,
+        11,
+        12
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.5,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "budget_pages": 5,
+        "edges": 4
+      },
+      "policy": "graph-h2",
+      "resident_pages": 5,
+      "scenario": "clean-chain-h4-b5",
+      "selected": [
+        0,
+        1,
+        2,
+        11,
+        12
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "metadata": {
+        "budget_pages": 5,
+        "edges": 4
+      },
+      "policy": "graph-h4",
+      "resident_pages": 5,
+      "scenario": "clean-chain-h4-b5",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "metadata": {
+        "budget_pages": 5,
+        "edges": 4
+      },
+      "policy": "graph-h8",
+      "resident_pages": 5,
+      "scenario": "clean-chain-h4-b5",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "metadata": {
+        "budget_pages": 5,
+        "edges": 4
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 5,
+      "scenario": "clean-chain-h4-b5",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.2,
+      "expansion_target_recall": 0.0,
+      "family": "clean-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pages": 6,
+        "edges": 4
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 6,
+      "scenario": "clean-chain-h4-b6",
+      "selected": [
+        0,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.25,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pages": 6,
+        "edges": 4
+      },
+      "policy": "graph-h1",
+      "resident_pages": 6,
+      "scenario": "clean-chain-h4-b6",
+      "selected": [
+        0,
+        1,
+        9,
+        10,
+        11,
+        12
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.5,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "budget_pages": 6,
+        "edges": 4
+      },
+      "policy": "graph-h2",
+      "resident_pages": 6,
+      "scenario": "clean-chain-h4-b6",
+      "selected": [
+        0,
+        1,
+        2,
+        10,
+        11,
+        12
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "metadata": {
+        "budget_pages": 6,
+        "edges": 4
+      },
+      "policy": "graph-h4",
+      "resident_pages": 6,
+      "scenario": "clean-chain-h4-b6",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        12
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "metadata": {
+        "budget_pages": 6,
+        "edges": 4
+      },
+      "policy": "graph-h8",
+      "resident_pages": 6,
+      "scenario": "clean-chain-h4-b6",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        12
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "metadata": {
+        "budget_pages": 6,
+        "edges": 4
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 5,
+      "scenario": "clean-chain-h4-b6",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.2,
+      "expansion_target_recall": 0.0,
+      "family": "clean-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pages": 7,
+        "edges": 4
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 7,
+      "scenario": "clean-chain-h4-b7",
+      "selected": [
+        0,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.25,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pages": 7,
+        "edges": 4
+      },
+      "policy": "graph-h1",
+      "resident_pages": 7,
+      "scenario": "clean-chain-h4-b7",
+      "selected": [
+        0,
+        1,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.5,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "budget_pages": 7,
+        "edges": 4
+      },
+      "policy": "graph-h2",
+      "resident_pages": 7,
+      "scenario": "clean-chain-h4-b7",
+      "selected": [
+        0,
+        1,
+        2,
+        9,
+        10,
+        11,
+        12
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "metadata": {
+        "budget_pages": 7,
+        "edges": 4
+      },
+      "policy": "graph-h4",
+      "resident_pages": 7,
+      "scenario": "clean-chain-h4-b7",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        11,
+        12
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "metadata": {
+        "budget_pages": 7,
+        "edges": 4
+      },
+      "policy": "graph-h8",
+      "resident_pages": 7,
+      "scenario": "clean-chain-h4-b7",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        11,
+        12
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "clean-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "metadata": {
+        "budget_pages": 7,
+        "edges": 4
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 5,
+      "scenario": "clean-chain-h4-b7",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.2,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          28,
+          29,
+          32,
+          35,
+          37
+        ],
+        "seed": 11
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s11",
+      "selected": [
+        28,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.25,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        29
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          28,
+          29,
+          32,
+          35,
+          37
+        ],
+        "seed": 11
+      },
+      "policy": "graph-h1",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s11",
+      "selected": [
+        28,
+        29,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.5,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        29,
+        32
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          28,
+          29,
+          32,
+          35,
+          37
+        ],
+        "seed": 11
+      },
+      "policy": "graph-h2",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s11",
+      "selected": [
+        28,
+        29,
+        32,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        29,
+        32,
+        35,
+        37
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          28,
+          29,
+          32,
+          35,
+          37
+        ],
+        "seed": 11
+      },
+      "policy": "graph-h4",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s11",
+      "selected": [
+        28,
+        29,
+        32,
+        35,
+        37,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        29,
+        32,
+        35,
+        37
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          28,
+          29,
+          32,
+          35,
+          37
+        ],
+        "seed": 11
+      },
+      "policy": "graph-h8",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s11",
+      "selected": [
+        28,
+        29,
+        32,
+        35,
+        37,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        29,
+        32,
+        35,
+        37
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          28,
+          29,
+          32,
+          35,
+          37
+        ],
+        "seed": 11
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 5,
+      "scenario": "scattered-chain-h4-s11",
+      "selected": [
+        28,
+        29,
+        32,
+        35,
+        37
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.2,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          17,
+          22,
+          30,
+          33,
+          42
+        ],
+        "seed": 12
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s12",
+      "selected": [
+        17,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.25,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        22
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          17,
+          22,
+          30,
+          33,
+          42
+        ],
+        "seed": 12
+      },
+      "policy": "graph-h1",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s12",
+      "selected": [
+        17,
+        22,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.5,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        22,
+        30
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          17,
+          22,
+          30,
+          33,
+          42
+        ],
+        "seed": 12
+      },
+      "policy": "graph-h2",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s12",
+      "selected": [
+        17,
+        22,
+        30,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        22,
+        30,
+        33,
+        42
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          17,
+          22,
+          30,
+          33,
+          42
+        ],
+        "seed": 12
+      },
+      "policy": "graph-h4",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s12",
+      "selected": [
+        17,
+        22,
+        30,
+        33,
+        42,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        22,
+        30,
+        33,
+        42
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          17,
+          22,
+          30,
+          33,
+          42
+        ],
+        "seed": 12
+      },
+      "policy": "graph-h8",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s12",
+      "selected": [
+        17,
+        22,
+        30,
+        33,
+        42,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        22,
+        30,
+        33,
+        42
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          17,
+          22,
+          30,
+          33,
+          42
+        ],
+        "seed": 12
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 5,
+      "scenario": "scattered-chain-h4-s12",
+      "selected": [
+        17,
+        22,
+        30,
+        33,
+        42
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          11,
+          16,
+          18,
+          41,
+          43
+        ],
+        "seed": 13
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s13",
+      "selected": [
+        11,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.25,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        16
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          11,
+          16,
+          18,
+          41,
+          43
+        ],
+        "seed": 13
+      },
+      "policy": "graph-h1",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s13",
+      "selected": [
+        11,
+        16,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.5,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        16,
+        18
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          11,
+          16,
+          18,
+          41,
+          43
+        ],
+        "seed": 13
+      },
+      "policy": "graph-h2",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s13",
+      "selected": [
+        11,
+        16,
+        18,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        16,
+        18,
+        41,
+        43
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          11,
+          16,
+          18,
+          41,
+          43
+        ],
+        "seed": 13
+      },
+      "policy": "graph-h4",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s13",
+      "selected": [
+        11,
+        16,
+        18,
+        41,
+        43,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        16,
+        18,
+        41,
+        43
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          11,
+          16,
+          18,
+          41,
+          43
+        ],
+        "seed": 13
+      },
+      "policy": "graph-h8",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s13",
+      "selected": [
+        11,
+        16,
+        18,
+        41,
+        43,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        16,
+        18,
+        41,
+        43
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          11,
+          16,
+          18,
+          41,
+          43
+        ],
+        "seed": 13
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 5,
+      "scenario": "scattered-chain-h4-s13",
+      "selected": [
+        11,
+        16,
+        18,
+        41,
+        43
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          6,
+          33,
+          39,
+          41,
+          44
+        ],
+        "seed": 14
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s14",
+      "selected": [
+        6,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.25,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        33
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          6,
+          33,
+          39,
+          41,
+          44
+        ],
+        "seed": 14
+      },
+      "policy": "graph-h1",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s14",
+      "selected": [
+        6,
+        33,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.5,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        33,
+        39
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          6,
+          33,
+          39,
+          41,
+          44
+        ],
+        "seed": 14
+      },
+      "policy": "graph-h2",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s14",
+      "selected": [
+        6,
+        33,
+        39,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        33,
+        39,
+        41,
+        44
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          6,
+          33,
+          39,
+          41,
+          44
+        ],
+        "seed": 14
+      },
+      "policy": "graph-h4",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s14",
+      "selected": [
+        6,
+        33,
+        39,
+        41,
+        44,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        33,
+        39,
+        41,
+        44
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          6,
+          33,
+          39,
+          41,
+          44
+        ],
+        "seed": 14
+      },
+      "policy": "graph-h8",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s14",
+      "selected": [
+        6,
+        33,
+        39,
+        41,
+        44,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        33,
+        39,
+        41,
+        44
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          6,
+          33,
+          39,
+          41,
+          44
+        ],
+        "seed": 14
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 5,
+      "scenario": "scattered-chain-h4-s14",
+      "selected": [
+        6,
+        33,
+        39,
+        41,
+        44
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          0,
+          2,
+          13,
+          33,
+          47
+        ],
+        "seed": 15
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s15",
+      "selected": [
+        0,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.25,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        2
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          0,
+          2,
+          13,
+          33,
+          47
+        ],
+        "seed": 15
+      },
+      "policy": "graph-h1",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s15",
+      "selected": [
+        0,
+        2,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.8,
+      "expansion_target_recall": 0.5,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        2,
+        13
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          0,
+          2,
+          13,
+          33,
+          47
+        ],
+        "seed": 15
+      },
+      "policy": "graph-h2",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s15",
+      "selected": [
+        0,
+        2,
+        13,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        2,
+        13,
+        33,
+        47
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          0,
+          2,
+          13,
+          33,
+          47
+        ],
+        "seed": 15
+      },
+      "policy": "graph-h4",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s15",
+      "selected": [
+        0,
+        2,
+        13,
+        33,
+        46,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        2,
+        13,
+        33,
+        47
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          0,
+          2,
+          13,
+          33,
+          47
+        ],
+        "seed": 15
+      },
+      "policy": "graph-h8",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s15",
+      "selected": [
+        0,
+        2,
+        13,
+        33,
+        46,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        2,
+        13,
+        33,
+        47
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          0,
+          2,
+          13,
+          33,
+          47
+        ],
+        "seed": 15
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 5,
+      "scenario": "scattered-chain-h4-s15",
+      "selected": [
+        0,
+        2,
+        13,
+        33,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.2,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          14,
+          18,
+          23,
+          26,
+          30
+        ],
+        "seed": 16
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s16",
+      "selected": [
+        14,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.25,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        18
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          14,
+          18,
+          23,
+          26,
+          30
+        ],
+        "seed": 16
+      },
+      "policy": "graph-h1",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s16",
+      "selected": [
+        14,
+        18,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.5,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        18,
+        23
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          14,
+          18,
+          23,
+          26,
+          30
+        ],
+        "seed": 16
+      },
+      "policy": "graph-h2",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s16",
+      "selected": [
+        14,
+        18,
+        23,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        18,
+        23,
+        26,
+        30
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          14,
+          18,
+          23,
+          26,
+          30
+        ],
+        "seed": 16
+      },
+      "policy": "graph-h4",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s16",
+      "selected": [
+        14,
+        18,
+        23,
+        26,
+        30,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        18,
+        23,
+        26,
+        30
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          14,
+          18,
+          23,
+          26,
+          30
+        ],
+        "seed": 16
+      },
+      "policy": "graph-h8",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s16",
+      "selected": [
+        14,
+        18,
+        23,
+        26,
+        30,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        18,
+        23,
+        26,
+        30
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          14,
+          18,
+          23,
+          26,
+          30
+        ],
+        "seed": 16
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 5,
+      "scenario": "scattered-chain-h4-s16",
+      "selected": [
+        14,
+        18,
+        23,
+        26,
+        30
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.2,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          18,
+          19,
+          23,
+          26,
+          33
+        ],
+        "seed": 17
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s17",
+      "selected": [
+        18,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.25,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        19
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          18,
+          19,
+          23,
+          26,
+          33
+        ],
+        "seed": 17
+      },
+      "policy": "graph-h1",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s17",
+      "selected": [
+        18,
+        19,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.5,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        19,
+        23
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          18,
+          19,
+          23,
+          26,
+          33
+        ],
+        "seed": 17
+      },
+      "policy": "graph-h2",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s17",
+      "selected": [
+        18,
+        19,
+        23,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        19,
+        23,
+        26,
+        33
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          18,
+          19,
+          23,
+          26,
+          33
+        ],
+        "seed": 17
+      },
+      "policy": "graph-h4",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s17",
+      "selected": [
+        18,
+        19,
+        23,
+        26,
+        33,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        19,
+        23,
+        26,
+        33
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          18,
+          19,
+          23,
+          26,
+          33
+        ],
+        "seed": 17
+      },
+      "policy": "graph-h8",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s17",
+      "selected": [
+        18,
+        19,
+        23,
+        26,
+        33,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        19,
+        23,
+        26,
+        33
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          18,
+          19,
+          23,
+          26,
+          33
+        ],
+        "seed": 17
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 5,
+      "scenario": "scattered-chain-h4-s17",
+      "selected": [
+        18,
+        19,
+        23,
+        26,
+        33
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.2,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          7,
+          11,
+          21,
+          28,
+          42
+        ],
+        "seed": 18
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s18",
+      "selected": [
+        7,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.25,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        11
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          7,
+          11,
+          21,
+          28,
+          42
+        ],
+        "seed": 18
+      },
+      "policy": "graph-h1",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s18",
+      "selected": [
+        7,
+        11,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.5,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        11,
+        21
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          7,
+          11,
+          21,
+          28,
+          42
+        ],
+        "seed": 18
+      },
+      "policy": "graph-h2",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s18",
+      "selected": [
+        7,
+        11,
+        21,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        11,
+        21,
+        28,
+        42
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          7,
+          11,
+          21,
+          28,
+          42
+        ],
+        "seed": 18
+      },
+      "policy": "graph-h4",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s18",
+      "selected": [
+        7,
+        11,
+        21,
+        28,
+        42,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        11,
+        21,
+        28,
+        42
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          7,
+          11,
+          21,
+          28,
+          42
+        ],
+        "seed": 18
+      },
+      "policy": "graph-h8",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s18",
+      "selected": [
+        7,
+        11,
+        21,
+        28,
+        42,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        11,
+        21,
+        28,
+        42
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          7,
+          11,
+          21,
+          28,
+          42
+        ],
+        "seed": 18
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 5,
+      "scenario": "scattered-chain-h4-s18",
+      "selected": [
+        7,
+        11,
+        21,
+        28,
+        42
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          2,
+          7,
+          32,
+          33,
+          43
+        ],
+        "seed": 19
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s19",
+      "selected": [
+        2,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.4,
+      "expansion_target_recall": 0.25,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        7
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          2,
+          7,
+          32,
+          33,
+          43
+        ],
+        "seed": 19
+      },
+      "policy": "graph-h1",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s19",
+      "selected": [
+        2,
+        7,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.5,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        7,
+        32
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          2,
+          7,
+          32,
+          33,
+          43
+        ],
+        "seed": 19
+      },
+      "policy": "graph-h2",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s19",
+      "selected": [
+        2,
+        7,
+        32,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        7,
+        32,
+        33,
+        43
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          2,
+          7,
+          32,
+          33,
+          43
+        ],
+        "seed": 19
+      },
+      "policy": "graph-h4",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s19",
+      "selected": [
+        2,
+        7,
+        32,
+        33,
+        43,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        7,
+        32,
+        33,
+        43
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          2,
+          7,
+          32,
+          33,
+          43
+        ],
+        "seed": 19
+      },
+      "policy": "graph-h8",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s19",
+      "selected": [
+        2,
+        7,
+        32,
+        33,
+        43,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        7,
+        32,
+        33,
+        43
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          2,
+          7,
+          32,
+          33,
+          43
+        ],
+        "seed": 19
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 5,
+      "scenario": "scattered-chain-h4-s19",
+      "selected": [
+        2,
+        7,
+        32,
+        33,
+        43
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          9,
+          16,
+          40,
+          43,
+          46
+        ],
+        "seed": 20
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s20",
+      "selected": [
+        9,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.6,
+      "expansion_target_recall": 0.25,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        16
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          9,
+          16,
+          40,
+          43,
+          46
+        ],
+        "seed": 20
+      },
+      "policy": "graph-h1",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s20",
+      "selected": [
+        9,
+        16,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 0.8,
+      "expansion_target_recall": 0.5,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        16,
+        40
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          9,
+          16,
+          40,
+          43,
+          46
+        ],
+        "seed": 20
+      },
+      "policy": "graph-h2",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s20",
+      "selected": [
+        9,
+        16,
+        40,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        16,
+        40,
+        43,
+        46
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          9,
+          16,
+          40,
+          43,
+          46
+        ],
+        "seed": 20
+      },
+      "policy": "graph-h4",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s20",
+      "selected": [
+        9,
+        16,
+        40,
+        43,
+        46,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        16,
+        40,
+        43,
+        46
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          9,
+          16,
+          40,
+          43,
+          46
+        ],
+        "seed": 20
+      },
+      "policy": "graph-h8",
+      "resident_pages": 6,
+      "scenario": "scattered-chain-h4-s20",
+      "selected": [
+        9,
+        16,
+        40,
+        43,
+        46,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 5,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        16,
+        40,
+        43,
+        46
+      ],
+      "metadata": {
+        "edges": 4,
+        "evidence_positions": [
+          9,
+          16,
+          40,
+          43,
+          46
+        ],
+        "seed": 20
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 5,
+      "scenario": "scattered-chain-h4-s20",
+      "selected": [
+        9,
+        16,
+        40,
+        43,
+        46
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.2857142857142857,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          12,
+          28,
+          29,
+          32,
+          35,
+          37,
+          47
+        ],
+        "seed": 11
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s11",
+      "selected": [
+        12,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.42857142857142855,
+      "expansion_target_recall": 0.16666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        28
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          12,
+          28,
+          29,
+          32,
+          35,
+          37,
+          47
+        ],
+        "seed": 11
+      },
+      "policy": "graph-h1",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s11",
+      "selected": [
+        12,
+        28,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.5714285714285714,
+      "expansion_target_recall": 0.3333333333333333,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        28,
+        29
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          12,
+          28,
+          29,
+          32,
+          35,
+          37,
+          47
+        ],
+        "seed": 11
+      },
+      "policy": "graph-h2",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s11",
+      "selected": [
+        12,
+        28,
+        29,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.8571428571428571,
+      "expansion_target_recall": 0.6666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        28,
+        29,
+        32,
+        35
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          12,
+          28,
+          29,
+          32,
+          35,
+          37,
+          47
+        ],
+        "seed": 11
+      },
+      "policy": "graph-h4",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s11",
+      "selected": [
+        12,
+        28,
+        29,
+        32,
+        35,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        28,
+        29,
+        32,
+        35,
+        37,
+        47
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          12,
+          28,
+          29,
+          32,
+          35,
+          37,
+          47
+        ],
+        "seed": 11
+      },
+      "policy": "graph-h8",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s11",
+      "selected": [
+        12,
+        28,
+        29,
+        32,
+        35,
+        37,
+        46,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        28,
+        29,
+        32,
+        35,
+        37,
+        47
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          12,
+          28,
+          29,
+          32,
+          35,
+          37,
+          47
+        ],
+        "seed": 11
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 7,
+      "scenario": "scattered-chain-h6-s11",
+      "selected": [
+        12,
+        28,
+        29,
+        32,
+        35,
+        37,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.42857142857142855,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          9,
+          17,
+          22,
+          30,
+          33,
+          42,
+          45
+        ],
+        "seed": 12
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s12",
+      "selected": [
+        9,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.5714285714285714,
+      "expansion_target_recall": 0.16666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        17
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          9,
+          17,
+          22,
+          30,
+          33,
+          42,
+          45
+        ],
+        "seed": 12
+      },
+      "policy": "graph-h1",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s12",
+      "selected": [
+        9,
+        17,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.5714285714285714,
+      "expansion_target_recall": 0.3333333333333333,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        17,
+        22
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          9,
+          17,
+          22,
+          30,
+          33,
+          42,
+          45
+        ],
+        "seed": 12
+      },
+      "policy": "graph-h2",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s12",
+      "selected": [
+        9,
+        17,
+        22,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.8571428571428571,
+      "expansion_target_recall": 0.6666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        17,
+        22,
+        30,
+        33
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          9,
+          17,
+          22,
+          30,
+          33,
+          42,
+          45
+        ],
+        "seed": 12
+      },
+      "policy": "graph-h4",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s12",
+      "selected": [
+        9,
+        17,
+        22,
+        30,
+        33,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        17,
+        22,
+        30,
+        33,
+        42,
+        45
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          9,
+          17,
+          22,
+          30,
+          33,
+          42,
+          45
+        ],
+        "seed": 12
+      },
+      "policy": "graph-h8",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s12",
+      "selected": [
+        9,
+        17,
+        22,
+        30,
+        33,
+        42,
+        45,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        17,
+        22,
+        30,
+        33,
+        42,
+        45
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          9,
+          17,
+          22,
+          30,
+          33,
+          42,
+          45
+        ],
+        "seed": 12
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 7,
+      "scenario": "scattered-chain-h6-s12",
+      "selected": [
+        9,
+        17,
+        22,
+        30,
+        33,
+        42,
+        45
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.5714285714285714,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          11,
+          14,
+          16,
+          18,
+          41,
+          43,
+          45
+        ],
+        "seed": 13
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s13",
+      "selected": [
+        11,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.5714285714285714,
+      "expansion_target_recall": 0.16666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        14
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          11,
+          14,
+          16,
+          18,
+          41,
+          43,
+          45
+        ],
+        "seed": 13
+      },
+      "policy": "graph-h1",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s13",
+      "selected": [
+        11,
+        14,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.7142857142857143,
+      "expansion_target_recall": 0.3333333333333333,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        14,
+        16
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          11,
+          14,
+          16,
+          18,
+          41,
+          43,
+          45
+        ],
+        "seed": 13
+      },
+      "policy": "graph-h2",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s13",
+      "selected": [
+        11,
+        14,
+        16,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.8571428571428571,
+      "expansion_target_recall": 0.6666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        14,
+        16,
+        18,
+        41
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          11,
+          14,
+          16,
+          18,
+          41,
+          43,
+          45
+        ],
+        "seed": 13
+      },
+      "policy": "graph-h4",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s13",
+      "selected": [
+        11,
+        14,
+        16,
+        18,
+        41,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        14,
+        16,
+        18,
+        41,
+        43,
+        45
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          11,
+          14,
+          16,
+          18,
+          41,
+          43,
+          45
+        ],
+        "seed": 13
+      },
+      "policy": "graph-h8",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s13",
+      "selected": [
+        11,
+        14,
+        16,
+        18,
+        41,
+        43,
+        45,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        14,
+        16,
+        18,
+        41,
+        43,
+        45
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          11,
+          14,
+          16,
+          18,
+          41,
+          43,
+          45
+        ],
+        "seed": 13
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 7,
+      "scenario": "scattered-chain-h6-s13",
+      "selected": [
+        11,
+        14,
+        16,
+        18,
+        41,
+        43,
+        45
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.42857142857142855,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          6,
+          15,
+          17,
+          33,
+          39,
+          41,
+          44
+        ],
+        "seed": 14
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s14",
+      "selected": [
+        6,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.42857142857142855,
+      "expansion_target_recall": 0.16666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        15
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          6,
+          15,
+          17,
+          33,
+          39,
+          41,
+          44
+        ],
+        "seed": 14
+      },
+      "policy": "graph-h1",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s14",
+      "selected": [
+        6,
+        15,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.5714285714285714,
+      "expansion_target_recall": 0.3333333333333333,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        15,
+        17
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          6,
+          15,
+          17,
+          33,
+          39,
+          41,
+          44
+        ],
+        "seed": 14
+      },
+      "policy": "graph-h2",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s14",
+      "selected": [
+        6,
+        15,
+        17,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.7142857142857143,
+      "expansion_target_recall": 0.6666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        15,
+        17,
+        33,
+        39
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          6,
+          15,
+          17,
+          33,
+          39,
+          41,
+          44
+        ],
+        "seed": 14
+      },
+      "policy": "graph-h4",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s14",
+      "selected": [
+        6,
+        15,
+        17,
+        33,
+        39,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        15,
+        17,
+        33,
+        39,
+        41,
+        44
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          6,
+          15,
+          17,
+          33,
+          39,
+          41,
+          44
+        ],
+        "seed": 14
+      },
+      "policy": "graph-h8",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s14",
+      "selected": [
+        6,
+        15,
+        17,
+        33,
+        39,
+        41,
+        44,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        15,
+        17,
+        33,
+        39,
+        41,
+        44
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          6,
+          15,
+          17,
+          33,
+          39,
+          41,
+          44
+        ],
+        "seed": 14
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 7,
+      "scenario": "scattered-chain-h6-s14",
+      "selected": [
+        6,
+        15,
+        17,
+        33,
+        39,
+        41,
+        44
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.14285714285714285,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          0,
+          1,
+          2,
+          10,
+          13,
+          15,
+          33
+        ],
+        "seed": 15
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s15",
+      "selected": [
+        0,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.2857142857142857,
+      "expansion_target_recall": 0.16666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          0,
+          1,
+          2,
+          10,
+          13,
+          15,
+          33
+        ],
+        "seed": 15
+      },
+      "policy": "graph-h1",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s15",
+      "selected": [
+        0,
+        1,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.42857142857142855,
+      "expansion_target_recall": 0.3333333333333333,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          0,
+          1,
+          2,
+          10,
+          13,
+          15,
+          33
+        ],
+        "seed": 15
+      },
+      "policy": "graph-h2",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s15",
+      "selected": [
+        0,
+        1,
+        2,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.7142857142857143,
+      "expansion_target_recall": 0.6666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        10,
+        13
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          0,
+          1,
+          2,
+          10,
+          13,
+          15,
+          33
+        ],
+        "seed": 15
+      },
+      "policy": "graph-h4",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s15",
+      "selected": [
+        0,
+        1,
+        2,
+        10,
+        13,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        10,
+        13,
+        15,
+        33
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          0,
+          1,
+          2,
+          10,
+          13,
+          15,
+          33
+        ],
+        "seed": 15
+      },
+      "policy": "graph-h8",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s15",
+      "selected": [
+        0,
+        1,
+        2,
+        10,
+        13,
+        15,
+        33,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1,
+        2,
+        10,
+        13,
+        15,
+        33
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          0,
+          1,
+          2,
+          10,
+          13,
+          15,
+          33
+        ],
+        "seed": 15
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 7,
+      "scenario": "scattered-chain-h6-s15",
+      "selected": [
+        0,
+        1,
+        2,
+        10,
+        13,
+        15,
+        33
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.2857142857142857,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          14,
+          18,
+          23,
+          26,
+          28,
+          30,
+          46
+        ],
+        "seed": 16
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s16",
+      "selected": [
+        14,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.42857142857142855,
+      "expansion_target_recall": 0.16666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        18
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          14,
+          18,
+          23,
+          26,
+          28,
+          30,
+          46
+        ],
+        "seed": 16
+      },
+      "policy": "graph-h1",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s16",
+      "selected": [
+        14,
+        18,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.5714285714285714,
+      "expansion_target_recall": 0.3333333333333333,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        18,
+        23
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          14,
+          18,
+          23,
+          26,
+          28,
+          30,
+          46
+        ],
+        "seed": 16
+      },
+      "policy": "graph-h2",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s16",
+      "selected": [
+        14,
+        18,
+        23,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.8571428571428571,
+      "expansion_target_recall": 0.6666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        18,
+        23,
+        26,
+        28
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          14,
+          18,
+          23,
+          26,
+          28,
+          30,
+          46
+        ],
+        "seed": 16
+      },
+      "policy": "graph-h4",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s16",
+      "selected": [
+        14,
+        18,
+        23,
+        26,
+        28,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        18,
+        23,
+        26,
+        28,
+        30,
+        46
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          14,
+          18,
+          23,
+          26,
+          28,
+          30,
+          46
+        ],
+        "seed": 16
+      },
+      "policy": "graph-h8",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s16",
+      "selected": [
+        14,
+        18,
+        23,
+        26,
+        28,
+        30,
+        46,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        18,
+        23,
+        26,
+        28,
+        30,
+        46
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          14,
+          18,
+          23,
+          26,
+          28,
+          30,
+          46
+        ],
+        "seed": 16
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 7,
+      "scenario": "scattered-chain-h6-s16",
+      "selected": [
+        14,
+        18,
+        23,
+        26,
+        28,
+        30,
+        46
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.14285714285714285,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          11,
+          18,
+          19,
+          23,
+          26,
+          33,
+          34
+        ],
+        "seed": 17
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s17",
+      "selected": [
+        11,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.2857142857142857,
+      "expansion_target_recall": 0.16666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        18
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          11,
+          18,
+          19,
+          23,
+          26,
+          33,
+          34
+        ],
+        "seed": 17
+      },
+      "policy": "graph-h1",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s17",
+      "selected": [
+        11,
+        18,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.42857142857142855,
+      "expansion_target_recall": 0.3333333333333333,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        18,
+        19
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          11,
+          18,
+          19,
+          23,
+          26,
+          33,
+          34
+        ],
+        "seed": 17
+      },
+      "policy": "graph-h2",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s17",
+      "selected": [
+        11,
+        18,
+        19,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.7142857142857143,
+      "expansion_target_recall": 0.6666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        18,
+        19,
+        23,
+        26
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          11,
+          18,
+          19,
+          23,
+          26,
+          33,
+          34
+        ],
+        "seed": 17
+      },
+      "policy": "graph-h4",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s17",
+      "selected": [
+        11,
+        18,
+        19,
+        23,
+        26,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        18,
+        19,
+        23,
+        26,
+        33,
+        34
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          11,
+          18,
+          19,
+          23,
+          26,
+          33,
+          34
+        ],
+        "seed": 17
+      },
+      "policy": "graph-h8",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s17",
+      "selected": [
+        11,
+        18,
+        19,
+        23,
+        26,
+        33,
+        34,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        18,
+        19,
+        23,
+        26,
+        33,
+        34
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          11,
+          18,
+          19,
+          23,
+          26,
+          33,
+          34
+        ],
+        "seed": 17
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 7,
+      "scenario": "scattered-chain-h6-s17",
+      "selected": [
+        11,
+        18,
+        19,
+        23,
+        26,
+        33,
+        34
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.2857142857142857,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          7,
+          11,
+          12,
+          15,
+          21,
+          28,
+          42
+        ],
+        "seed": 18
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s18",
+      "selected": [
+        7,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.42857142857142855,
+      "expansion_target_recall": 0.16666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        11
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          7,
+          11,
+          12,
+          15,
+          21,
+          28,
+          42
+        ],
+        "seed": 18
+      },
+      "policy": "graph-h1",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s18",
+      "selected": [
+        7,
+        11,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.42857142857142855,
+      "expansion_target_recall": 0.3333333333333333,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        11,
+        12
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          7,
+          11,
+          12,
+          15,
+          21,
+          28,
+          42
+        ],
+        "seed": 18
+      },
+      "policy": "graph-h2",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s18",
+      "selected": [
+        7,
+        11,
+        12,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.7142857142857143,
+      "expansion_target_recall": 0.6666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        11,
+        12,
+        15,
+        21
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          7,
+          11,
+          12,
+          15,
+          21,
+          28,
+          42
+        ],
+        "seed": 18
+      },
+      "policy": "graph-h4",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s18",
+      "selected": [
+        7,
+        11,
+        12,
+        15,
+        21,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        11,
+        12,
+        15,
+        21,
+        28,
+        42
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          7,
+          11,
+          12,
+          15,
+          21,
+          28,
+          42
+        ],
+        "seed": 18
+      },
+      "policy": "graph-h8",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s18",
+      "selected": [
+        7,
+        11,
+        12,
+        15,
+        21,
+        28,
+        42,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        11,
+        12,
+        15,
+        21,
+        28,
+        42
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          7,
+          11,
+          12,
+          15,
+          21,
+          28,
+          42
+        ],
+        "seed": 18
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 7,
+      "scenario": "scattered-chain-h6-s18",
+      "selected": [
+        7,
+        11,
+        12,
+        15,
+        21,
+        28,
+        42
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.2857142857142857,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          2,
+          7,
+          12,
+          25,
+          32,
+          33,
+          43
+        ],
+        "seed": 19
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s19",
+      "selected": [
+        2,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.42857142857142855,
+      "expansion_target_recall": 0.16666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        7
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          2,
+          7,
+          12,
+          25,
+          32,
+          33,
+          43
+        ],
+        "seed": 19
+      },
+      "policy": "graph-h1",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s19",
+      "selected": [
+        2,
+        7,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.5714285714285714,
+      "expansion_target_recall": 0.3333333333333333,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        7,
+        12
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          2,
+          7,
+          12,
+          25,
+          32,
+          33,
+          43
+        ],
+        "seed": 19
+      },
+      "policy": "graph-h2",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s19",
+      "selected": [
+        2,
+        7,
+        12,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.7142857142857143,
+      "expansion_target_recall": 0.6666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        7,
+        12,
+        25,
+        32
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          2,
+          7,
+          12,
+          25,
+          32,
+          33,
+          43
+        ],
+        "seed": 19
+      },
+      "policy": "graph-h4",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s19",
+      "selected": [
+        2,
+        7,
+        12,
+        25,
+        32,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        7,
+        12,
+        25,
+        32,
+        33,
+        43
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          2,
+          7,
+          12,
+          25,
+          32,
+          33,
+          43
+        ],
+        "seed": 19
+      },
+      "policy": "graph-h8",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s19",
+      "selected": [
+        2,
+        7,
+        12,
+        25,
+        32,
+        33,
+        43,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        7,
+        12,
+        25,
+        32,
+        33,
+        43
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          2,
+          7,
+          12,
+          25,
+          32,
+          33,
+          43
+        ],
+        "seed": 19
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 7,
+      "scenario": "scattered-chain-h6-s19",
+      "selected": [
+        2,
+        7,
+        12,
+        25,
+        32,
+        33,
+        43
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.5714285714285714,
+      "expansion_target_recall": 0.0,
+      "family": "scattered-chain",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          6,
+          9,
+          16,
+          40,
+          43,
+          46,
+          47
+        ],
+        "seed": 20
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s20",
+      "selected": [
+        6,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.7142857142857143,
+      "expansion_target_recall": 0.16666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        9
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          6,
+          9,
+          16,
+          40,
+          43,
+          46,
+          47
+        ],
+        "seed": 20
+      },
+      "policy": "graph-h1",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s20",
+      "selected": [
+        6,
+        9,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 0.8571428571428571,
+      "expansion_target_recall": 0.3333333333333333,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        9,
+        16
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          6,
+          9,
+          16,
+          40,
+          43,
+          46,
+          47
+        ],
+        "seed": 20
+      },
+      "policy": "graph-h2",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s20",
+      "selected": [
+        6,
+        9,
+        16,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 0.6666666666666666,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        9,
+        16,
+        40,
+        43
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          6,
+          9,
+          16,
+          40,
+          43,
+          46,
+          47
+        ],
+        "seed": 20
+      },
+      "policy": "graph-h4",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s20",
+      "selected": [
+        6,
+        9,
+        16,
+        40,
+        43,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        9,
+        16,
+        40,
+        43,
+        46,
+        47
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          6,
+          9,
+          16,
+          40,
+          43,
+          46,
+          47
+        ],
+        "seed": 20
+      },
+      "policy": "graph-h8",
+      "resident_pages": 8,
+      "scenario": "scattered-chain-h6-s20",
+      "selected": [
+        6,
+        9,
+        16,
+        40,
+        43,
+        45,
+        46,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 7,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "scattered-chain",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        9,
+        16,
+        40,
+        43,
+        46,
+        47
+      ],
+      "metadata": {
+        "edges": 6,
+        "evidence_positions": [
+          6,
+          9,
+          16,
+          40,
+          43,
+          46,
+          47
+        ],
+        "seed": 20
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 7,
+      "scenario": "scattered-chain-h6-s20",
+      "selected": [
+        6,
+        9,
+        16,
+        40,
+        43,
+        46,
+        47
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 0
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n0",
+      "selected": [
+        0,
+        7
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "rare-collision",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 0
+      },
+      "policy": "graph-h1",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n0",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "rare-collision",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 0
+      },
+      "policy": "graph-h2",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n0",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "rare-collision",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 0
+      },
+      "policy": "graph-h4",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n0",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "rare-collision",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 0
+      },
+      "policy": "graph-h8",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n0",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "rare-collision",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 0
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n0",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 1
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n1",
+      "selected": [
+        0,
+        8
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": 0.0,
+      "graph_selected": [
+        2
+      ],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 1
+      },
+      "policy": "graph-h1",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n1",
+      "selected": [
+        0,
+        2
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": 0.0,
+      "graph_selected": [
+        2
+      ],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 1
+      },
+      "policy": "graph-h2",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n1",
+      "selected": [
+        0,
+        2
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": 0.0,
+      "graph_selected": [
+        2
+      ],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 1
+      },
+      "policy": "graph-h4",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n1",
+      "selected": [
+        0,
+        2
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": 0.0,
+      "graph_selected": [
+        2
+      ],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 1
+      },
+      "policy": "graph-h8",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n1",
+      "selected": [
+        0,
+        2
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": 0.0,
+      "graph_selected": [
+        2
+      ],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 1
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n1",
+      "selected": [
+        0,
+        2
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 2
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n2",
+      "selected": [
+        0,
+        9
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 2
+      },
+      "policy": "graph-h1",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n2",
+      "selected": [
+        0,
+        9
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 2
+      },
+      "policy": "graph-h2",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n2",
+      "selected": [
+        0,
+        9
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 2
+      },
+      "policy": "graph-h4",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n2",
+      "selected": [
+        0,
+        9
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 2
+      },
+      "policy": "graph-h8",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n2",
+      "selected": [
+        0,
+        9
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": 0.0,
+      "graph_selected": [
+        3
+      ],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 2
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n2",
+      "selected": [
+        0,
+        3
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 3
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n3",
+      "selected": [
+        0,
+        10
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 3
+      },
+      "policy": "graph-h1",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n3",
+      "selected": [
+        0,
+        10
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 3
+      },
+      "policy": "graph-h2",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n3",
+      "selected": [
+        0,
+        10
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 3
+      },
+      "policy": "graph-h4",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n3",
+      "selected": [
+        0,
+        10
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 3
+      },
+      "policy": "graph-h8",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n3",
+      "selected": [
+        0,
+        10
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": 0.0,
+      "graph_selected": [
+        4
+      ],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 3
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n3",
+      "selected": [
+        0,
+        4
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 4
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n4",
+      "selected": [
+        0,
+        11
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 4
+      },
+      "policy": "graph-h1",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n4",
+      "selected": [
+        0,
+        11
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 4
+      },
+      "policy": "graph-h2",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n4",
+      "selected": [
+        0,
+        11
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 4
+      },
+      "policy": "graph-h4",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n4",
+      "selected": [
+        0,
+        11
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 4
+      },
+      "policy": "graph-h8",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n4",
+      "selected": [
+        0,
+        11
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "rare-collision",
+      "graph_precision": 0.0,
+      "graph_selected": [
+        5
+      ],
+      "metadata": {
+        "budget_pressure": "seed plus one neighbor",
+        "extra_neighbors": 4
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 2,
+      "scenario": "rare-collision-n4",
+      "selected": [
+        0,
+        5
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 0.0,
+      "family": "seed-cutoff",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "true_seed_rank": 1
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 2,
+      "scenario": "seed-cutoff-rank1",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "seed-cutoff",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "true_seed_rank": 1
+      },
+      "policy": "graph-h1",
+      "resident_pages": 2,
+      "scenario": "seed-cutoff-rank1",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "seed-cutoff",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "true_seed_rank": 1
+      },
+      "policy": "graph-h2",
+      "resident_pages": 2,
+      "scenario": "seed-cutoff-rank1",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "seed-cutoff",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "true_seed_rank": 1
+      },
+      "policy": "graph-h4",
+      "resident_pages": 2,
+      "scenario": "seed-cutoff-rank1",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "seed-cutoff",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "true_seed_rank": 1
+      },
+      "policy": "graph-h8",
+      "resident_pages": 2,
+      "scenario": "seed-cutoff-rank1",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "seed-cutoff",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "true_seed_rank": 1
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 2,
+      "scenario": "seed-cutoff-rank1",
+      "selected": [
+        0,
+        1
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 0.0,
+      "family": "seed-cutoff",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "true_seed_rank": 2
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 3,
+      "scenario": "seed-cutoff-rank2",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "seed-cutoff",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "true_seed_rank": 2
+      },
+      "policy": "graph-h1",
+      "resident_pages": 3,
+      "scenario": "seed-cutoff-rank2",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "seed-cutoff",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "true_seed_rank": 2
+      },
+      "policy": "graph-h2",
+      "resident_pages": 3,
+      "scenario": "seed-cutoff-rank2",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "seed-cutoff",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "true_seed_rank": 2
+      },
+      "policy": "graph-h4",
+      "resident_pages": 3,
+      "scenario": "seed-cutoff-rank2",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "seed-cutoff",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "true_seed_rank": 2
+      },
+      "policy": "graph-h8",
+      "resident_pages": 3,
+      "scenario": "seed-cutoff-rank2",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "seed-cutoff",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "true_seed_rank": 2
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 3,
+      "scenario": "seed-cutoff-rank2",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 0.0,
+      "family": "seed-cutoff",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "true_seed_rank": 3
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 4,
+      "scenario": "seed-cutoff-rank3",
+      "selected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "seed-cutoff",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "true_seed_rank": 3
+      },
+      "policy": "graph-h1",
+      "resident_pages": 4,
+      "scenario": "seed-cutoff-rank3",
+      "selected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "seed-cutoff",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "true_seed_rank": 3
+      },
+      "policy": "graph-h2",
+      "resident_pages": 4,
+      "scenario": "seed-cutoff-rank3",
+      "selected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "seed-cutoff",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "true_seed_rank": 3
+      },
+      "policy": "graph-h4",
+      "resident_pages": 4,
+      "scenario": "seed-cutoff-rank3",
+      "selected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "seed-cutoff",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "true_seed_rank": 3
+      },
+      "policy": "graph-h8",
+      "resident_pages": 4,
+      "scenario": "seed-cutoff-rank3",
+      "selected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "seed-cutoff",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "true_seed_rank": 3
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 4,
+      "scenario": "seed-cutoff-rank3",
+      "selected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 0.0,
+      "family": "seed-cutoff",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "true_seed_rank": 4
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 5,
+      "scenario": "seed-cutoff-rank4",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 0.0,
+      "family": "seed-cutoff",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "true_seed_rank": 4
+      },
+      "policy": "graph-h1",
+      "resident_pages": 5,
+      "scenario": "seed-cutoff-rank4",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 0.0,
+      "family": "seed-cutoff",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "true_seed_rank": 4
+      },
+      "policy": "graph-h2",
+      "resident_pages": 5,
+      "scenario": "seed-cutoff-rank4",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 0.0,
+      "family": "seed-cutoff",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "true_seed_rank": 4
+      },
+      "policy": "graph-h4",
+      "resident_pages": 5,
+      "scenario": "seed-cutoff-rank4",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 0.0,
+      "family": "seed-cutoff",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "true_seed_rank": 4
+      },
+      "policy": "graph-h8",
+      "resident_pages": 5,
+      "scenario": "seed-cutoff-rank4",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "seed-cutoff",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "true_seed_rank": 4
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 5,
+      "scenario": "seed-cutoff-rank4",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 0.0,
+      "family": "seed-cutoff",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "true_seed_rank": 5
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 6,
+      "scenario": "seed-cutoff-rank5",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 0.0,
+      "family": "seed-cutoff",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "true_seed_rank": 5
+      },
+      "policy": "graph-h1",
+      "resident_pages": 6,
+      "scenario": "seed-cutoff-rank5",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 0.0,
+      "family": "seed-cutoff",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "true_seed_rank": 5
+      },
+      "policy": "graph-h2",
+      "resident_pages": 6,
+      "scenario": "seed-cutoff-rank5",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 0.0,
+      "family": "seed-cutoff",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "true_seed_rank": 5
+      },
+      "policy": "graph-h4",
+      "resident_pages": 6,
+      "scenario": "seed-cutoff-rank5",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 0.0,
+      "family": "seed-cutoff",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "true_seed_rank": 5
+      },
+      "policy": "graph-h8",
+      "resident_pages": 6,
+      "scenario": "seed-cutoff-rank5",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "seed-cutoff",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "true_seed_rank": 5
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 6,
+      "scenario": "seed-cutoff-rank5",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 0.0,
+      "family": "seed-cutoff",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "true_seed_rank": 6
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 7,
+      "scenario": "seed-cutoff-rank6",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 0.0,
+      "family": "seed-cutoff",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "true_seed_rank": 6
+      },
+      "policy": "graph-h1",
+      "resident_pages": 7,
+      "scenario": "seed-cutoff-rank6",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 0.0,
+      "family": "seed-cutoff",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "true_seed_rank": 6
+      },
+      "policy": "graph-h2",
+      "resident_pages": 7,
+      "scenario": "seed-cutoff-rank6",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 0.0,
+      "family": "seed-cutoff",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "true_seed_rank": 6
+      },
+      "policy": "graph-h4",
+      "resident_pages": 7,
+      "scenario": "seed-cutoff-rank6",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 0.0,
+      "family": "seed-cutoff",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "true_seed_rank": 6
+      },
+      "policy": "graph-h8",
+      "resident_pages": 7,
+      "scenario": "seed-cutoff-rank6",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 1.0,
+      "expansion_target_recall": 1.0,
+      "family": "seed-cutoff",
+      "graph_precision": 1.0,
+      "graph_selected": [
+        1
+      ],
+      "metadata": {
+        "true_seed_rank": 6
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 7,
+      "scenario": "seed-cutoff-rank6",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "strict_evidence_recall": true,
+      "strict_expansion_target_recall": true
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "lexical-gap",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "relation": "pronoun-coreference"
+      },
+      "policy": "adaptive-v0",
+      "resident_pages": 2,
+      "scenario": "coreference-without-lexical-edge",
+      "selected": [
+        0,
+        4
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "lexical-gap",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "relation": "pronoun-coreference"
+      },
+      "policy": "graph-h1",
+      "resident_pages": 2,
+      "scenario": "coreference-without-lexical-edge",
+      "selected": [
+        0,
+        4
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "lexical-gap",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "relation": "pronoun-coreference"
+      },
+      "policy": "graph-h2",
+      "resident_pages": 2,
+      "scenario": "coreference-without-lexical-edge",
+      "selected": [
+        0,
+        4
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "lexical-gap",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "relation": "pronoun-coreference"
+      },
+      "policy": "graph-h4",
+      "resident_pages": 2,
+      "scenario": "coreference-without-lexical-edge",
+      "selected": [
+        0,
+        4
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "lexical-gap",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "relation": "pronoun-coreference"
+      },
+      "policy": "graph-h8",
+      "resident_pages": 2,
+      "scenario": "coreference-without-lexical-edge",
+      "selected": [
+        0,
+        4
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    },
+    {
+      "evidence_pages": 2,
+      "evidence_recall": 0.5,
+      "expansion_target_recall": 0.0,
+      "family": "lexical-gap",
+      "graph_precision": null,
+      "graph_selected": [],
+      "metadata": {
+        "relation": "pronoun-coreference"
+      },
+      "policy": "graph-working-set-v2",
+      "resident_pages": 1,
+      "scenario": "coreference-without-lexical-edge",
+      "selected": [
+        0
+      ],
+      "strict_evidence_recall": false,
+      "strict_expansion_target_recall": false
+    }
+  ],
+  "scenario_count": 44,
+  "schema_version": 1,
+  "summary": {
+    "adaptive-v0": {
+      "families": {
+        "clean-chain": {
+          "cases": 12,
+          "mean_evidence_recall": 0.22394179894179897,
+          "mean_expansion_target_recall": 0.0,
+          "mean_graph_precision_when_expanded": null,
+          "mean_resident_pages": 4.5,
+          "strict_success_rate": 0.0
+        },
+        "lexical-gap": {
+          "cases": 1,
+          "mean_evidence_recall": 0.5,
+          "mean_expansion_target_recall": 0.0,
+          "mean_graph_precision_when_expanded": null,
+          "mean_resident_pages": 2.0,
+          "strict_success_rate": 0.0
+        },
+        "rare-collision": {
+          "cases": 5,
+          "mean_evidence_recall": 0.5,
+          "mean_expansion_target_recall": 0.0,
+          "mean_graph_precision_when_expanded": null,
+          "mean_resident_pages": 2.0,
+          "strict_success_rate": 0.0
+        },
+        "scattered-chain": {
+          "cases": 20,
+          "mean_evidence_recall": 0.3314285714285714,
+          "mean_expansion_target_recall": 0.0,
+          "mean_graph_precision_when_expanded": null,
+          "mean_resident_pages": 7.0,
+          "strict_success_rate": 0.0
+        },
+        "seed-cutoff": {
+          "cases": 6,
+          "mean_evidence_recall": 1.0,
+          "mean_expansion_target_recall": 0.0,
+          "mean_graph_precision_when_expanded": null,
+          "mean_resident_pages": 4.5,
+          "strict_success_rate": 1.0
+        }
+      },
+      "overall_mean_evidence_recall": 0.4162698412698413,
+      "overall_mean_expansion_target_recall": 0.0,
+      "overall_mean_resident_pages": 5.295454545454546,
+      "overall_strict_success_rate": 0.13636363636363635
+    },
+    "graph-h1": {
+      "families": {
+        "clean-chain": {
+          "cases": 12,
+          "mean_evidence_recall": 0.4312169312169312,
+          "mean_expansion_target_recall": 0.2951388888888889,
+          "mean_graph_precision_when_expanded": 1.0,
+          "mean_resident_pages": 4.5,
+          "strict_success_rate": 0.08333333333333333
+        },
+        "lexical-gap": {
+          "cases": 1,
+          "mean_evidence_recall": 0.5,
+          "mean_expansion_target_recall": 0.0,
+          "mean_graph_precision_when_expanded": null,
+          "mean_resident_pages": 2.0,
+          "strict_success_rate": 0.0
+        },
+        "rare-collision": {
+          "cases": 5,
+          "mean_evidence_recall": 0.6,
+          "mean_expansion_target_recall": 0.2,
+          "mean_graph_precision_when_expanded": 0.5,
+          "mean_resident_pages": 2.0,
+          "strict_success_rate": 0.2
+        },
+        "scattered-chain": {
+          "cases": 20,
+          "mean_evidence_recall": 0.4585714285714285,
+          "mean_expansion_target_recall": 0.20833333333333334,
+          "mean_graph_precision_when_expanded": 1.0,
+          "mean_resident_pages": 7.0,
+          "strict_success_rate": 0.0
+        },
+        "seed-cutoff": {
+          "cases": 6,
+          "mean_evidence_recall": 1.0,
+          "mean_expansion_target_recall": 0.5,
+          "mean_graph_precision_when_expanded": 1.0,
+          "mean_resident_pages": 4.5,
+          "strict_success_rate": 1.0
+        }
+      },
+      "overall_mean_evidence_recall": 0.541955266955267,
+      "overall_mean_expansion_target_recall": 0.26609848484848486,
+      "overall_mean_resident_pages": 5.295454545454546,
+      "overall_strict_success_rate": 0.18181818181818182
+    },
+    "graph-h2": {
+      "families": {
+        "clean-chain": {
+          "cases": 12,
+          "mean_evidence_recall": 0.5801587301587302,
+          "mean_expansion_target_recall": 0.4861111111111111,
+          "mean_graph_precision_when_expanded": 1.0,
+          "mean_resident_pages": 4.5,
+          "strict_success_rate": 0.16666666666666666
+        },
+        "lexical-gap": {
+          "cases": 1,
+          "mean_evidence_recall": 0.5,
+          "mean_expansion_target_recall": 0.0,
+          "mean_graph_precision_when_expanded": null,
+          "mean_resident_pages": 2.0,
+          "strict_success_rate": 0.0
+        },
+        "rare-collision": {
+          "cases": 5,
+          "mean_evidence_recall": 0.6,
+          "mean_expansion_target_recall": 0.2,
+          "mean_graph_precision_when_expanded": 0.5,
+          "mean_resident_pages": 2.0,
+          "strict_success_rate": 0.2
+        },
+        "scattered-chain": {
+          "cases": 20,
+          "mean_evidence_recall": 0.6057142857142856,
+          "mean_expansion_target_recall": 0.4166666666666667,
+          "mean_graph_precision_when_expanded": 1.0,
+          "mean_resident_pages": 7.0,
+          "strict_success_rate": 0.0
+        },
+        "seed-cutoff": {
+          "cases": 6,
+          "mean_evidence_recall": 1.0,
+          "mean_expansion_target_recall": 0.5,
+          "mean_graph_precision_when_expanded": 1.0,
+          "mean_resident_pages": 4.5,
+          "strict_success_rate": 1.0
+        }
+      },
+      "overall_mean_evidence_recall": 0.6494588744588744,
+      "overall_mean_expansion_target_recall": 0.4128787878787879,
+      "overall_mean_resident_pages": 5.295454545454546,
+      "overall_strict_success_rate": 0.20454545454545456
+    },
+    "graph-h4": {
+      "families": {
+        "clean-chain": {
+          "cases": 12,
+          "mean_evidence_recall": 0.7724867724867726,
+          "mean_expansion_target_recall": 0.7222222222222222,
+          "mean_graph_precision_when_expanded": 1.0,
+          "mean_resident_pages": 4.5,
+          "strict_success_rate": 0.5
+        },
+        "lexical-gap": {
+          "cases": 1,
+          "mean_evidence_recall": 0.5,
+          "mean_expansion_target_recall": 0.0,
+          "mean_graph_precision_when_expanded": null,
+          "mean_resident_pages": 2.0,
+          "strict_success_rate": 0.0
+        },
+        "rare-collision": {
+          "cases": 5,
+          "mean_evidence_recall": 0.6,
+          "mean_expansion_target_recall": 0.2,
+          "mean_graph_precision_when_expanded": 0.5,
+          "mean_resident_pages": 2.0,
+          "strict_success_rate": 0.2
+        },
+        "scattered-chain": {
+          "cases": 20,
+          "mean_evidence_recall": 0.9,
+          "mean_expansion_target_recall": 0.8333333333333334,
+          "mean_graph_precision_when_expanded": 1.0,
+          "mean_resident_pages": 7.0,
+          "strict_success_rate": 0.55
+        },
+        "seed-cutoff": {
+          "cases": 6,
+          "mean_evidence_recall": 1.0,
+          "mean_expansion_target_recall": 0.5,
+          "mean_graph_precision_when_expanded": 1.0,
+          "mean_resident_pages": 4.5,
+          "strict_success_rate": 1.0
+        }
+      },
+      "overall_mean_evidence_recall": 0.8356782106782107,
+      "overall_mean_expansion_target_recall": 0.6666666666666666,
+      "overall_mean_resident_pages": 5.295454545454546,
+      "overall_strict_success_rate": 0.5454545454545454
+    },
+    "graph-h8": {
+      "families": {
+        "clean-chain": {
+          "cases": 12,
+          "mean_evidence_recall": 0.8333333333333334,
+          "mean_expansion_target_recall": 0.7916666666666666,
+          "mean_graph_precision_when_expanded": 1.0,
+          "mean_resident_pages": 4.5,
+          "strict_success_rate": 0.6666666666666666
+        },
+        "lexical-gap": {
+          "cases": 1,
+          "mean_evidence_recall": 0.5,
+          "mean_expansion_target_recall": 0.0,
+          "mean_graph_precision_when_expanded": null,
+          "mean_resident_pages": 2.0,
+          "strict_success_rate": 0.0
+        },
+        "rare-collision": {
+          "cases": 5,
+          "mean_evidence_recall": 0.6,
+          "mean_expansion_target_recall": 0.2,
+          "mean_graph_precision_when_expanded": 0.5,
+          "mean_resident_pages": 2.0,
+          "strict_success_rate": 0.2
+        },
+        "scattered-chain": {
+          "cases": 20,
+          "mean_evidence_recall": 1.0,
+          "mean_expansion_target_recall": 1.0,
+          "mean_graph_precision_when_expanded": 1.0,
+          "mean_resident_pages": 7.0,
+          "strict_success_rate": 1.0
+        },
+        "seed-cutoff": {
+          "cases": 6,
+          "mean_evidence_recall": 1.0,
+          "mean_expansion_target_recall": 0.5,
+          "mean_graph_precision_when_expanded": 1.0,
+          "mean_resident_pages": 4.5,
+          "strict_success_rate": 1.0
+        }
+      },
+      "overall_mean_evidence_recall": 0.8977272727272727,
+      "overall_mean_expansion_target_recall": 0.7613636363636364,
+      "overall_mean_resident_pages": 5.295454545454546,
+      "overall_strict_success_rate": 0.7954545454545454
+    },
+    "graph-working-set-v2": {
+      "families": {
+        "clean-chain": {
+          "cases": 12,
+          "mean_evidence_recall": 0.8333333333333334,
+          "mean_expansion_target_recall": 0.7916666666666666,
+          "mean_graph_precision_when_expanded": 1.0,
+          "mean_resident_pages": 4.25,
+          "strict_success_rate": 0.6666666666666666
+        },
+        "lexical-gap": {
+          "cases": 1,
+          "mean_evidence_recall": 0.5,
+          "mean_expansion_target_recall": 0.0,
+          "mean_graph_precision_when_expanded": null,
+          "mean_resident_pages": 1.0,
+          "strict_success_rate": 0.0
+        },
+        "rare-collision": {
+          "cases": 5,
+          "mean_evidence_recall": 0.6,
+          "mean_expansion_target_recall": 0.2,
+          "mean_graph_precision_when_expanded": 0.2,
+          "mean_resident_pages": 2.0,
+          "strict_success_rate": 0.2
+        },
+        "scattered-chain": {
+          "cases": 20,
+          "mean_evidence_recall": 1.0,
+          "mean_expansion_target_recall": 1.0,
+          "mean_graph_precision_when_expanded": 1.0,
+          "mean_resident_pages": 6.0,
+          "strict_success_rate": 1.0
+        },
+        "seed-cutoff": {
+          "cases": 6,
+          "mean_evidence_recall": 1.0,
+          "mean_expansion_target_recall": 1.0,
+          "mean_graph_precision_when_expanded": 1.0,
+          "mean_resident_pages": 4.5,
+          "strict_success_rate": 1.0
+        }
+      },
+      "overall_mean_evidence_recall": 0.8977272727272727,
+      "overall_mean_expansion_target_recall": 0.8295454545454546,
+      "overall_mean_resident_pages": 4.75,
+      "overall_strict_success_rate": 0.7954545454545454
+    }
+  }
+}
